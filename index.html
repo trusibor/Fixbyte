@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIXbyte Pro v4.0 — 10 Tilli Kompyuter Diagnostika Markazi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #0f172a;
+    background-image: radial-gradient(rgba(52, 211, 153, 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: #f1f5f9;
+    line-height: 1.7;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* =====================================================
+   10 TA TIL ALMASHTIRISH TIZIMI (SOF CSS)
+   ===================================================== */
+.lang-radio {
+    display: none;
+}
+
+.t-uz, .t-en, .t-ru, .t-es, .t-de,
+.t-fr, .t-tr, .t-ar, .t-zh, .t-ja {
+    display: none;
+}
+
+#lang-uz:checked ~ .site-wrapper .t-uz,
+#lang-en:checked ~ .site-wrapper .t-en,
+#lang-ru:checked ~ .site-wrapper .t-ru,
+#lang-es:checked ~ .site-wrapper .t-es,
+#lang-de:checked ~ .site-wrapper .t-de,
+#lang-fr:checked ~ .site-wrapper .t-fr,
+#lang-tr:checked ~ .site-wrapper .t-tr,
+#lang-ar:checked ~ .site-wrapper .t-ar,
+#lang-zh:checked ~ .site-wrapper .t-zh,
+#lang-ja:checked ~ .site-wrapper .t-ja {
+    display: inline;
+}
+
+#lang-uz:checked ~ .site-wrapper .lbl-uz,
+#lang-en:checked ~ .site-wrapper .lbl-en,
+#lang-ru:checked ~ .site-wrapper .lbl-ru,
+#lang-es:checked ~ .site-wrapper .lbl-es,
+#lang-de:checked ~ .site-wrapper .lbl-de,
+#lang-fr:checked ~ .site-wrapper .lbl-fr,
+#lang-tr:checked ~ .site-wrapper .lbl-tr,
+#lang-ar:checked ~ .site-wrapper .lbl-ar,
+#lang-zh:checked ~ .site-wrapper .lbl-zh,
+#lang-ja:checked ~ .site-wrapper .lbl-ja {
+    background-color: #34d399;
+    color: #0f172a;
+    border-color: #34d399;
+}
+
+.bg-glow {
+    position: absolute;
+    top: -160px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 860px;
+    height: 460px;
+    background: radial-gradient(circle, rgba(52, 211, 153, 0.18) 0%, rgba(15, 23, 42, 0) 70%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.bg-glow-secondary {
+    position: absolute;
+    top: 2100px;
+    right: -180px;
+    width: 650px;
+    height: 650px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(15, 23, 42, 0) 70%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.top-ticker {
+    background: rgba(52, 211, 153, 0.12);
+    border-bottom: 1px solid rgba(52, 211, 153, 0.25);
+    color: #6ee7b7;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 6px 16px;
+}
+
+main,
+.footer {
+    max-width: 1180px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+/* UZUNROQ VA KENG NAVIGATSIYA PANELI */
+.header {
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    margin-top: 14px;
+    margin-bottom: 16px;
+    background: rgba(30, 41, 59, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid #334155;
+    border-radius: 16px;
+    gap: 20px;
+    position: sticky;
+    top: 12px;
+    z-index: 50;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 23px;
+    font-weight: 800;
+    color: #f1f5f9;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.logo span {
+    color: #34d399;
+}
+
+.logo-dot {
+    width: 10px;
+    height: 10px;
+    background-color: #34d399;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #34d399;
+}
+
+.nav {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.nav > a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.nav > a:hover {
+    color: #34d399;
+}
+
+/* NAV ICHIDAGI 10 TA TIL PANELI */
+.nav-langs {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    padding-left: 14px;
+    border-left: 1px solid #334155;
+}
+
+.nav-langs label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #cbd5e1;
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    padding: 4px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.nav-langs label:hover {
+    border-color: #34d399;
+    color: #34d399;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: #34d399;
+    color: #0f172a;
+    border: none;
+    box-shadow: 0 4px 18px rgba(52, 211, 153, 0.25);
+}
+
+.btn-primary:hover {
+    background-color: #10b981;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: #1e293b;
+    color: #f1f5f9;
+    border: 1px solid #334155;
+}
+
+.btn-secondary:hover {
+    border-color: #34d399;
+    color: #34d399;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 48px 0 56px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background: rgba(52, 211, 153, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #34d399;
+    margin-bottom: 20px;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #34d399;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+    70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+
+.hero h1 {
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.2;
+    max-width: 860px;
+    margin: 0 auto 20px;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #34d399, #6ee7b7, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-desc {
+    max-width: 720px;
+    margin: 0 auto 32px;
+    font-size: 15.5px;
+    color: #94a3b8;
+}
+
+.hero-tugmalar {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.stats-bar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 18px 32px;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-num {
+    font-size: 22px;
+    font-weight: 800;
+    color: #34d399;
+}
+
+.stat-label {
+    font-size: 12.5px;
+    color: #94a3b8;
+}
+
+.stat-divider {
+    width: 1px;
+    height: 34px;
+    background-color: #334155;
+}
+
+/* BOLIM SARLAVHALARI */
+.bolim-sarlavha {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.bolim-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #34d399;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.bolim-sarlavha h2 {
+    font-size: 29px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.bolim-sarlavha p {
+    font-size: 14.5px;
+    color: #94a3b8;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.scanner-bolimi,
+.wizard-bolimi,
+.baza-bolimi,
+.script-bolimi,
+.kodlar-bolimi,
+.buyruqlar-bolimi,
+.checklist-bolimi {
+    padding-bottom: 76px;
+}
+
+/* KO'RSATKICHLAR */
+.scanner-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.scan-card {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.scan-card:hover {
+    transform: translateY(-3px);
+    border-color: #34d399;
+}
+
+.scan-label {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.scan-card strong {
+    font-size: 18px;
+    color: #34d399;
+    line-height: 1.35;
+}
+
+.scan-card small {
+    font-size: 12px;
+    color: #cbd5e1;
+}
+
+/* WIZARD */
+.wizard-box {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+}
+
+.wiz-hidden-check {
+    display: none;
+}
+
+.wizard-savollar {
+    flex: 1.1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.wiz-check {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.wiz-check:hover {
+    border-color: #34d399;
+}
+
+.fake-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    border: 1px solid #475569;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: transparent;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+#wiz-1:checked ~ .wizard-savollar .lbl-w1,
+#wiz-2:checked ~ .wizard-savollar .lbl-w2,
+#wiz-3:checked ~ .wizard-savollar .lbl-w3,
+#wiz-4:checked ~ .wizard-savollar .lbl-w4,
+#wiz-5:checked ~ .wizard-savollar .lbl-w5,
+#wiz-6:checked ~ .wizard-savollar .lbl-w6 {
+    border-color: #34d399;
+    background-color: rgba(52, 211, 153, 0.08);
+}
+
+#wiz-1:checked ~ .wizard-savollar .lbl-w1 .fake-box,
+#wiz-2:checked ~ .wizard-savollar .lbl-w2 .fake-box,
+#wiz-3:checked ~ .wizard-savollar .lbl-w3 .fake-box,
+#wiz-4:checked ~ .wizard-savollar .lbl-w4 .fake-box,
+#wiz-5:checked ~ .wizard-savollar .lbl-w5 .fake-box,
+#wiz-6:checked ~ .wizard-savollar .lbl-w6 .fake-box {
+    background-color: #34d399;
+    border-color: #34d399;
+    color: #0f172a;
+    font-weight: 800;
+}
+
+.wizard-natija {
+    flex: 1.3;
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.health-ring {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    border: 3px solid #34d399;
+    margin: 0 auto 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.health-score {
+    font-size: 20px;
+    font-weight: 800;
+    color: #34d399;
+}
+
+.health-sub {
+    font-size: 10px;
+    color: #94a3b8;
+}
+
+.wizard-natija h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.wizard-natija > p {
+    font-size: 13.5px;
+    color: #94a3b8;
+    margin-bottom: 14px;
+    text-align: center;
+}
+
+.wizard-tavsiya {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+.wizard-tavsiya li {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.wizard-tavsiya code {
+    color: #38bdf8;
+    font-size: 12px;
+}
+
+#wiz-1:checked ~ .wizard-natija .tip-1,
+#wiz-2:checked ~ .wizard-natija .tip-2,
+#wiz-3:checked ~ .wizard-natija .tip-3,
+#wiz-4:checked ~ .wizard-natija .tip-4,
+#wiz-5:checked ~ .wizard-natija .tip-5,
+#wiz-6:checked ~ .wizard-natija .tip-6 {
+    background-color: rgba(52, 211, 153, 0.14);
+    border-color: #34d399;
+    color: #f1f5f9;
+}
+
+/* BAZA GRID */
+.baza-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.baza-card {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.baza-card:hover {
+    transform: translateY(-4px);
+    border-color: #34d399;
+}
+
+.baza-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.kat-pill {
+    font-size: 11px;
+    font-weight: 600;
+    color: #34d399;
+    background: rgba(52, 211, 153, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    padding: 2px 10px;
+    border-radius: 999px;
+}
+
+.meta-pill {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.baza-card h4 {
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.baza-card p {
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.5;
+}
+
+.card-steps {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12.5px;
+    color: #cbd5e1;
+    border-top: 1px solid #334155;
+    padding-top: 10px;
+}
+
+.card-steps code {
+    color: #38bdf8;
+    font-size: 11.5px;
+}
+
+/* .BAT SCRIPT */
+.script-box {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.script-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.script-preview {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.script-preview-top {
+    font-size: 12.5px;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.script-preview pre {
+    overflow-x: auto;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #34d399;
+    font-family: monospace;
+}
+
+/* ERROR KODLAR */
+.kodlar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.kod-card {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 16px 18px;
+}
+
+.kod-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.kod-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.12);
+    border: 1px solid rgba(248, 113, 113, 0.25);
+    padding: 2px 9px;
+    border-radius: 999px;
+}
+
+.kod-card code {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 8px;
+    word-break: break-all;
+}
+
+.kod-card p {
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.5;
+}
+
+/* CMD BUYRUQLAR VA SHORTCUTS */
+.buyruqlar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.buyruq-karta {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.buyruq-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.buyruq-tur {
+    font-size: 11px;
+    font-weight: 600;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    padding: 2px 10px;
+    border-radius: 999px;
+}
+
+.buyruq-karta code {
+    display: block;
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    color: #34d399;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 8px;
+    word-break: break-all;
+}
+
+.buyruq-karta p {
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.5;
+}
+
+.shortcuts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.shortcut-card {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.shortcut-card kbd {
+    align-self: flex-start;
+    background-color: #0f172a;
+    border: 1px solid #475569;
+    color: #34d399;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.shortcut-card span {
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+/* CHECKLIST */
+.checklist-box {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.checklist-header {
+    margin-bottom: 18px;
+}
+
+.checklist-items {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    color: #cbd5e1;
+    cursor: pointer;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background-color: #0f172a;
+    border: 1px solid #334155;
+}
+
+.check-item input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #34d399;
+    flex-shrink: 0;
+}
+
+.check-item input[type="checkbox"]:checked + span {
+    text-decoration: line-through;
+    color: #64748b;
+}
+
+/* FOOTER */
+.footer {
+    border-top: 1px solid #334155;
+    padding-top: 40px;
+    padding-bottom: 30px;
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 28px;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-col:first-child {
+    max-width: 380px;
+}
+
+.footer-desc {
+    font-size: 13.5px;
+    color: #94a3b8;
+    margin-top: 6px;
+}
+
+.footer-col a:not(.logo) {
+    font-size: 13.5px;
+    color: #94a3b8;
+    text-decoration: none;
+}
+
+.footer-col a:not(.logo):hover {
+    color: #34d399;
+}
+
+.footer-bottom {
+    border-top: 1px solid #1e293b;
+    padding-top: 18px;
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.footer-bottom span {
+    color: #34d399;
+}
+
+/* MOBIL MOSLASHUV */
+@media (max-width: 1120px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        position: static;
+    }
+
+    .nav {
+        justify-content: flex-start;
+    }
+
+    .nav-langs {
+        border-left: none;
+        padding-left: 0;
+        padding-top: 6px;
+    }
+}
+
+@media (max-width: 960px) {
+    .scanner-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .baza-grid,
+    .kodlar-grid,
+    .buyruqlar-grid,
+    .shortcuts-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .wizard-box,
+    .script-box {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .scanner-grid,
+    .baza-grid,
+    .kodlar-grid,
+    .buyruqlar-grid,
+    .shortcuts-grid,
+    .checklist-items {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        flex-direction: column;
+    }
+}
+</style>
+<body>
+
+    <!-- 10 TA TIL RADIO HOLATLARI -->
+    <input type="radio" name="lang" id="lang-uz" class="lang-radio" checked>
+    <input type="radio" name="lang" id="lang-en" class="lang-radio">
+    <input type="radio" name="lang" id="lang-ru" class="lang-radio">
+    <input type="radio" name="lang" id="lang-es" class="lang-radio">
+    <input type="radio" name="lang" id="lang-de" class="lang-radio">
+    <input type="radio" name="lang" id="lang-fr" class="lang-radio">
+    <input type="radio" name="lang" id="lang-tr" class="lang-radio">
+    <input type="radio" name="lang" id="lang-ar" class="lang-radio">
+    <input type="radio" name="lang" id="lang-zh" class="lang-radio">
+    <input type="radio" name="lang" id="lang-ja" class="lang-radio">
+
+    <div class="site-wrapper">
+        <div class="bg-glow"></div>
+        <div class="bg-glow-secondary"></div>
+
+        <!-- Yuqori tezkor ma'lumot satri -->
+        <div class="top-ticker">
+            <span class="t-uz">⚡ FIXbyte v4.0 Ultra: 110+ tasdiqlangan yechim, BSOD lug'ati, CMD buyruqlari va 10 tilli interfeys faol</span>
+            <span class="t-en">⚡ FIXbyte v4.0 Ultra: 110+ verified fixes, BSOD dictionary, CMD commands & 10-language interface active</span>
+            <span class="t-ru">⚡ FIXbyte v4.0 Ultra: 110+ проверенных решений, словарь BSOD, команды CMD и 10 языков</span>
+            <span class="t-es">⚡ FIXbyte v4.0 Ultra: 110+ soluciones verificadas, diccionario BSOD, comandos CMD y 10 idiomas</span>
+            <span class="t-de">⚡ FIXbyte v4.0 Ultra: 110+ geprüfte Lösungen, BSOD-Lexikon, CMD-Befehle & 10 Sprachen aktiv</span>
+            <span class="t-fr">⚡ FIXbyte v4.0 Ultra : 110+ solutions vérifiées, dictionnaire BSOD, commandes CMD et 10 langues</span>
+            <span class="t-tr">⚡ FIXbyte v4.0 Ultra: 110+ doğrulanmış çözüm, BSOD sözlüğü, CMD komutları ve 10 dil aktif</span>
+            <span class="t-ar">⚡ FIXbyte v4.0 Ultra: أكثر من 110 حلول موثوقة، قاموس BSOD، أوامر CMD و10 لغات</span>
+            <span class="t-zh">⚡ FIXbyte v4.0 Ultra：110+ 已验证修复方案、BSOD 错误词典、CMD 命令及 10 种语言支持</span>
+            <span class="t-ja">⚡ FIXbyte v4.0 Ultra：110以上の解決策、BSOD辞典、CMDコマンド、10言語対応</span>
+        </div>
+
+        <header class="header">
+            <a href="index.html" class="logo">
+                <span class="logo-dot"></span>FIX<span>byte</span>
+            </a>
+
+            <nav class="nav">
+                <a href="#live-scanner">
+                    <span class="t-uz">Tahlil</span><span class="t-en">Metrics</span><span class="t-ru">Анализ</span><span class="t-es">Análisis</span><span class="t-de">Analyse</span><span class="t-fr">Analyse</span><span class="t-tr">Analiz</span><span class="t-ar">التحليل</span><span class="t-zh">分析</span><span class="t-ja">分析</span>
+                </a>
+                <a href="#wizard">
+                    <span class="t-uz">Diagnostika</span><span class="t-en">Diagnostics</span><span class="t-ru">Диагностика</span><span class="t-es">Diagnóstico</span><span class="t-de">Diagnose</span><span class="t-fr">Diagnostic</span><span class="t-tr">Tanılama</span><span class="t-ar">التشخيص</span><span class="t-zh">诊断</span><span class="t-ja">診断</span>
+                </a>
+                <a href="#baza">
+                    <span class="t-uz">Baza</span><span class="t-en">Database</span><span class="t-ru">База</span><span class="t-es">Base</span><span class="t-de">Datenbank</span><span class="t-fr">Base</span><span class="t-tr">Veritabanı</span><span class="t-ar">القاعدة</span><span class="t-zh">方案库</span><span class="t-ja">解決策</span>
+                </a>
+                <a href="#script-gen">
+                    <span class="t-uz">.BAT Skript</span><span class="t-en">.BAT Script</span><span class="t-ru">.BAT Скрипт</span><span class="t-es">Script .BAT</span><span class="t-de">.BAT-Skript</span><span class="t-fr">Script .BAT</span><span class="t-tr">.BAT Betiği</span><span class="t-ar">سكربت BAT</span><span class="t-zh">.BAT 脚本</span><span class="t-ja">.BAT スクリプト</span>
+                </a>
+                <a href="#xatolik-kodlari">
+                    <span class="t-uz">Error Kodlar</span><span class="t-en">Error Codes</span><span class="t-ru">Коды ошибок</span><span class="t-es">Códigos Error</span><span class="t-de">Fehlercodes</span><span class="t-fr">Codes Erreur</span><span class="t-tr">Hata Kodları</span><span class="t-ar">رموز الخطأ</span><span class="t-zh">错误代码</span><span class="t-ja">エラーコード</span>
+                </a>
+                <a href="#buyruqlar">
+                    <span class="t-uz">CMD</span><span class="t-en">CMD</span><span class="t-ru">CMD</span><span class="t-es">CMD</span><span class="t-de">CMD</span><span class="t-fr">CMD</span><span class="t-tr">CMD</span><span class="t-ar">CMD</span><span class="t-zh">CMD</span><span class="t-ja">CMD</span>
+                </a>
+                <a href="#checklist">
+                    <span class="t-uz">Profilaktika</span><span class="t-en">Checklist</span><span class="t-ru">Чек-лист</span><span class="t-es">Lista</span><span class="t-de">Checkliste</span><span class="t-fr">Checklist</span><span class="t-tr">Kontrol</span><span class="t-ar">الصيانة</span><span class="t-zh">维护清单</span><span class="t-ja">点検リスト</span>
+                </a>
+
+                <!-- 10 TA TIL NAV ICHIDA -->
+                <div class="nav-langs" aria-label="10 ta til">
+                    <label for="lang-uz" class="lbl-uz">🇺🇿 UZ</label>
+                    <label for="lang-en" class="lbl-en">🇺🇸 EN</label>
+                    <label for="lang-ru" class="lbl-ru">🇷🇺 RU</label>
+                    <label for="lang-es" class="lbl-es">🇪🇸 ES</label>
+                    <label for="lang-de" class="lbl-de">🇩🇪 DE</label>
+                    <label for="lang-fr" class="lbl-fr">🇫🇷 FR</label>
+                    <label for="lang-tr" class="lbl-tr">🇹🇷 TR</label>
+                    <label for="lang-ar" class="lbl-ar">🇸🇦 AR</label>
+                    <label for="lang-zh" class="lbl-zh">🇨🇳 ZH</label>
+                    <label for="lang-ja" class="lbl-ja">🇯🇵 JA</label>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <!-- 1. HERO BO'LIMI -->
+            <section class="hero">
+                <div class="badge">
+                    <span class="pulse-dot"></span>
+                    <span class="t-uz">FIXbyte v4.0 Ultra • 10 Til • 110+ Yechim va Vosita</span>
+                    <span class="t-en">FIXbyte v4.0 Ultra • 10 Languages • 110+ Fixes & Tools</span>
+                    <span class="t-ru">FIXbyte v4.0 Ultra • 10 Языков • 110+ Решений</span>
+                    <span class="t-es">FIXbyte v4.0 Ultra • 10 Idiomas • 110+ Soluciones</span>
+                    <span class="t-de">FIXbyte v4.0 Ultra • 10 Sprachen • 110+ Lösungen</span>
+                    <span class="t-fr">FIXbyte v4.0 Ultra • 10 Langues • 110+ Solutions</span>
+                    <span class="t-tr">FIXbyte v4.0 Ultra • 10 Dil • 110+ Çözüm ve Araç</span>
+                    <span class="t-ar">FIXbyte v4.0 Ultra • 10 لغات • أكثر من 110 حل</span>
+                    <span class="t-zh">FIXbyte v4.0 Ultra • 10种语言 • 110+ 解决方案</span>
+                    <span class="t-ja">FIXbyte v4.0 Ultra • 10言語 • 110以上の解決策</span>
+                </div>
+
+                <h1>
+                    <span class="t-uz">Kompyuter nosozliklarini <span class="gradient-text">soniyalar ichida</span> aniqlang va tuzating</span>
+                    <span class="t-en">Diagnose and fix PC issues <span class="gradient-text">in seconds</span></span>
+                    <span class="t-ru">Находите и устраняйте сбои ПК <span class="gradient-text">за считанные секунды</span></span>
+                    <span class="t-es">Diagnostica y repara fallos de PC <span class="gradient-text">en segundos</span></span>
+                    <span class="t-de">PC-Probleme <span class="gradient-text">in Sekunden</span> erkennen und beheben</span>
+                    <span class="t-fr">Diagnostiquez et réparez votre PC <span class="gradient-text">en quelques secondes</span></span>
+                    <span class="t-tr">Bilgisayar sorunlarını <span class="gradient-text">saniyeler içinde</span> tespit edin ve çözün</span>
+                    <span class="t-ar">اكتشف أعطال الكمبيوتر وأصلحها <span class="gradient-text">في ثوانٍ معدودة</span></span>
+                    <span class="t-zh"><span class="gradient-text">在几秒钟内</span>诊断并修复电脑故障</span>
+                    <span class="t-ja">PCの不具合を<span class="gradient-text">数秒で</span>診断して修復</span>
+                </h1>
+
+                <p class="hero-desc">
+                    <span class="t-uz">Windows 10/11, tarmoq uzilishlari, ko'k ekran (BSOD) kodlari, protsessor qizishi va dastur xatoliklariga oid 110 dan ortiq sinovdan o'tgan yechimlar, tayyor tuzatish skriptlari (.bat) va profilaktika qo'llanmalari.</span>
+                    <span class="t-en">Over 110 tested solutions for Windows 10/11, network drops, Blue Screen (BSOD) codes, CPU overheating, and app errors — complete with ready-to-use .BAT repair scripts and checklists.</span>
+                    <span class="t-ru">Более 110 проверенных решений для Windows 10/11, сбоев сети, синих экранов (BSOD), перегрева процессора и ошибок программ, включая готовые .BAT-скрипты.</span>
+                    <span class="t-es">Más de 110 soluciones probadas para Windows 10/11, cortes de red, pantallas azules (BSOD), sobrecalentamiento de CPU y errores de aplicaciones con scripts .BAT listos.</span>
+                    <span class="t-de">Über 110 geprüfte Lösungen für Windows 10/11, Netzwerkprobleme, Bluescreens (BSOD), CPU-Überhitzung und Programmfehler inklusive fertiger .BAT-Reparaturskripte.</span>
+                    <span class="t-fr">Plus de 110 solutions testées pour Windows 10/11, coupures réseau, écrans bleus (BSOD), surchauffe CPU et erreurs logicielles avec scripts .BAT prêts à l'emploi.</span>
+                    <span class="t-tr">Windows 10/11, ağ kesintileri, mavi ekran (BSOD) kodları, işlemci ısınması ve uygulama hataları için 110'dan fazla test edilmiş çözüm ve hazır .BAT onarım betikleri.</span>
+                    <span class="t-ar">أكثر من 110 حلول مجربة لنظام Windows 10/11، انقطاع الشبكة، شاشات الموت الزرقاء (BSOD)، ارتفاع حرارة المعالج وأخطاء البرامج مع سكربتات إصلاح جاهزة.</span>
+                    <span class="t-zh">涵盖 Windows 10/11、网络中断、蓝屏 (BSOD) 代码、CPU 过热和软件错误的 110 多个经过验证的解决方案，附带即用型 .BAT 修复脚本。</span>
+                    <span class="t-ja">Windows 10/11、ネットワーク切断、ブルースクリーン(BSOD)、CPU過熱、アプリエラーに対する110以上の検証済み解決策と修復用.BATスクリプト。</span>
+                </p>
+
+                <div class="hero-tugmalar">
+                    <a href="#wizard" class="btn-primary">
+                        <span class="t-uz">Diagnostika rejasini ko'rish →</span>
+                        <span class="t-en">Start Diagnostics →</span>
+                        <span class="t-ru">Начать диагностику →</span>
+                        <span class="t-es">Iniciar diagnóstico →</span>
+                        <span class="t-de">Diagnose starten →</span>
+                        <span class="t-fr">Lancer le diagnostic →</span>
+                        <span class="t-tr">Tanılamayı Başlat →</span>
+                        <span class="t-ar">بدء التشخيص ←</span>
+                        <span class="t-zh">开始诊断 →</span>
+                        <span class="t-ja">診断を開始 →</span>
+                    </a>
+                    <a href="#script-gen" class="btn-secondary">
+                        <span class="t-uz">⚡ Tayyor .BAT skript</span>
+                        <span class="t-en">⚡ Ready .BAT Script</span>
+                        <span class="t-ru">⚡ Готовый .BAT скрипт</span>
+                        <span class="t-es">⚡ Script .BAT listo</span>
+                        <span class="t-de">⚡ Fertiges .BAT-Skript</span>
+                        <span class="t-fr">⚡ Script .BAT prêt</span>
+                        <span class="t-tr">⚡ Hazır .BAT Betiği</span>
+                        <span class="t-ar">⚡ سكربت .BAT جاهز</span>
+                        <span class="t-zh">⚡ 现成 .BAT 脚本</span>
+                        <span class="t-ja">⚡ 修復用 .BAT スクリプト</span>
+                    </a>
+                    <a href="#baza" class="btn-secondary">
+                        <span class="t-uz">Yechimlar bazasi</span>
+                        <span class="t-en">Solutions Base</span>
+                        <span class="t-ru">База решений</span>
+                        <span class="t-es">Base de soluciones</span>
+                        <span class="t-de">Lösungsdatenbank</span>
+                        <span class="t-fr">Base de solutions</span>
+                        <span class="t-tr">Çözüm Veritabanı</span>
+                        <span class="t-ar">قاعدة الحلول</span>
+                        <span class="t-zh">解决方案库</span>
+                        <span class="t-ja">解決策データベース</span>
+                    </a>
+                </div>
+
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <span class="stat-num">110+</span>
+                        <span class="stat-label">
+                            <span class="t-uz">Jami yechim va vosita</span><span class="t-en">Total fixes & tools</span><span class="t-ru">Всего решений</span><span class="t-es">Soluciones totales</span><span class="t-de">Lösungen gesamt</span><span class="t-fr">Solutions totales</span><span class="t-tr">Toplam çözüm</span><span class="t-ar">إجمالي الحلول</span><span class="t-zh">总解决方案</span><span class="t-ja">合計解決策</span>
+                        </span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-num">25</span>
+                        <span class="stat-label">
+                            <span class="t-uz">BSOD / Error kodlar</span><span class="t-en">BSOD / Error codes</span><span class="t-ru">Коды BSOD / Ошибок</span><span class="t-es">Códigos BSOD / Error</span><span class="t-de">BSOD / Fehlercodes</span><span class="t-fr">Codes BSOD / Erreur</span><span class="t-tr">BSOD / Hata kodları</span><span class="t-ar">رموز BSOD والخطأ</span><span class="t-zh">BSOD / 错误代码</span><span class="t-ja">BSOD / エラーコード</span>
+                        </span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-num">25</span>
+                        <span class="stat-label">
+                            <span class="t-uz">CMD & PowerShell</span><span class="t-en">CMD & PowerShell</span><span class="t-ru">CMD и PowerShell</span><span class="t-es">CMD y PowerShell</span><span class="t-de">CMD & PowerShell</span><span class="t-fr">CMD & PowerShell</span><span class="t-tr">CMD ve PowerShell</span><span class="t-ar">أوامر CMD</span><span class="t-zh">CMD 与 PowerShell</span><span class="t-ja">CMD & PowerShell</span>
+                        </span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-num">10</span>
+                        <span class="stat-label">
+                            <span class="t-uz">Faol til</span><span class="t-en">Active languages</span><span class="t-ru">Активных языков</span><span class="t-es">Idiomas activos</span><span class="t-de">Aktive Sprachen</span><span class="t-fr">Langues actives</span><span class="t-tr">Aktif dil</span><span class="t-ar">لغات نشطة</span><span class="t-zh">支持语言</span><span class="t-ja">対応言語</span>
+                        </span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. TIZIM TAHLILI VA ASOSIY KO'RSATKICHLAR -->
+            <section class="scanner-bolimi" id="live-scanner">
+                <div class="bolim-sarlavha">
+                    <span class="bolim-tag">
+                        <span class="t-uz">Tezkor ko'rsatkichlar</span><span class="t-en">Quick Benchmarks</span><span class="t-ru">Быстрые показатели</span><span class="t-es">Indicadores rápidos</span><span class="t-de">Schnellwerte</span><span class="t-fr">Indicateurs rapides</span><span class="t-tr">Hızlı Göstergeler</span><span class="t-ar">مؤشرات سريعة</span><span class="t-zh">快速基准</span><span class="t-ja">クイック指標</span>
+                    </span>
+                    <h2>
+                        <span class="t-uz">Kompyuter va Tarmoq Diagnostika Ko'rsatkichlari</span>
+                        <span class="t-en">PC & Network Diagnostic Benchmarks</span>
+                        <span class="t-ru">Показатели диагностики ПК и сети</span>
+                        <span class="t-es">Parámetros de diagnóstico de PC y red</span>
+                        <span class="t-de">PC- & Netzwerk-Diagnosewerte</span>
+                        <span class="t-fr">Critères de diagnostic PC et réseau</span>
+                        <span class="t-tr">Bilgisayar ve Ağ Tanılama Ölçütleri</span>
+                        <span class="t-ar">معايير تشخيص الكمبيوتر والشبكة</span>
+                        <span class="t-zh">电脑与网络诊断基准指标</span>
+                        <span class="t-ja">PC・ネットワーク診断基準値</span>
+                    </h2>
+                    <p>
+                        <span class="t-uz">Qurilma unumdorligi, harorat, tarmoq va xotira bo'yicha nazorat mezonlari.</span>
+                        <span class="t-en">Reference standards for hardware performance, temperature, network latency, and memory usage.</span>
+                        <span class="t-ru">Контрольные нормы производительности, температуры, сети и памяти устройства.</span>
+                        <span class="t-es">Criterios de control para rendimiento, temperatura, red y memoria.</span>
+                        <span class="t-de">Kontrollwerte für Leistung, Temperatur, Netzwerk und Arbeitsspeicher.</span>
+                        <span class="t-fr">Critères de contrôle pour les performances, la température, le réseau et la mémoire.</span>
+                        <span class="t-tr">Cihaz performansı, sıcaklık, ağ ve bellek için kontrol kriterleri.</span>
+                        <span class="t-ar">معايير المراقبة لأداء الجهاز والحرارة والشبكة والذاكرة.</span>
+                        <span class="t-zh">设备性能、温度、网络和内存的参考标准。</span>
+                        <span class="t-ja">パフォーマンス、温度、ネットワーク、メモリの基準値。</span>
+                    </p>
+                </div>
+
+                <div class="scanner-grid">
+                    <div class="scan-card">
+                        <span class="scan-label">
+                            <span class="t-uz">Protsessor (CPU) Me'yori</span><span class="t-en">CPU Temperature Norm</span><span class="t-ru">Норма процессора (CPU)</span><span class="t-es">Norma de CPU</span><span class="t-de">CPU-Temperaturnorm</span><span class="t-fr">Norme température CPU</span><span class="t-tr">İşlemci (CPU) Normu</span><span class="t-ar">معيار حرارة المعالج</span><span class="t-zh">处理器 (CPU) 正常范围</span><span class="t-ja">CPU温度の目安</span>
+                        </span>
+                        <strong>30°C – 75°C</strong>
+                        <small>
+                            <span class="t-uz">Yuklamada 85°C dan oshmasligi kerak</span><span class="t-en">Should stay below 85°C under load</span><span class="t-ru">Под нагрузкой не выше 85°C</span><span class="t-es">No superar 85°C bajo carga</span><span class="t-de">Unter Last unter 85°C halten</span><span class="t-fr">Rester sous 85°C en charge</span><span class="t-tr">Yük altında 85°C'yi geçmemeli</span><span class="t-ar">ألا تتجاوز 85°C تحت الضغط</span><span class="t-zh">满载时建议不超过 85°C</span><span class="t-ja">高負荷時も85°C以下が目安</span>
+                        </small>
+                    </div>
+
+                    <div class="scan-card">
+                        <span class="scan-label">
+                            <span class="t-uz">Disk (SSD / NVMe) Bo'sh Joy</span><span class="t-en">Free Disk Space (SSD/NVMe)</span><span class="t-ru">Свободное место на диске</span><span class="t-es">Espacio libre en disco</span><span class="t-de">Freier Speicherplatz (SSD)</span><span class="t-fr">Espace disque libre (SSD)</span><span class="t-tr">Boş Disk Alanı (SSD/NVMe)</span><span class="t-ar">المساحة الفارغة للقرص</span><span class="t-zh">磁盘 (SSD/NVMe) 可用空间</span><span class="t-ja">ディスク空き容量 (SSD/NVMe)</span>
+                        </span>
+                        <strong>
+                            <span class="t-uz">Kamida 15–20%</span><span class="t-en">At least 15–20%</span><span class="t-ru">Минимум 15–20%</span><span class="t-es">Al menos 15–20%</span><span class="t-de">Mindestens 15–20%</span><span class="t-fr">Au moins 15–20%</span><span class="t-tr">En az %15–20</span><span class="t-ar">15–20% على الأقل</span><span class="t-zh">至少保留 15–20%</span><span class="t-ja">最低15〜20%</span>
+                        </strong>
+                        <small>
+                            <span class="t-uz">SSD tezligi va TRIM barqarorligi uchun</span><span class="t-en">For SSD speed and TRIM stability</span><span class="t-ru">Для скорости SSD и работы TRIM</span><span class="t-es">Para velocidad SSD y estabilidad TRIM</span><span class="t-de">Für SSD-Tempo und TRIM-Stabilität</span><span class="t-fr">Pour la vitesse SSD et TRIM</span><span class="t-tr">SSD hızı ve TRIM kararlılığı için</span><span class="t-ar">لسرعة SSD واستقرار TRIM</span><span class="t-zh">保障 SSD 读写速度与 TRIM 性能</span><span class="t-ja">SSD速度とTRIM安定性のため</span>
+                        </small>
+                    </div>
+
+                    <div class="scan-card">
+                        <span class="scan-label">
+                            <span class="t-uz">Internet Ping Kechikishi</span><span class="t-en">Internet Ping Latency</span><span class="t-ru">Задержка Ping в сети</span><span class="t-es">Latencia Ping de internet</span><span class="t-de">Internet-Ping-Latenz</span><span class="t-fr">Latence Ping internet</span><span class="t-tr">İnternet Ping Gecikmesi</span><span class="t-ar">زمن استجابة Ping</span><span class="t-zh">网络 Ping 延迟</span><span class="t-ja">インターネットPing遅延</span>
+                        </span>
+                        <strong>10 ms – 60 ms</strong>
+                        <small>
+                            <span class="t-uz">Onlayn o'yin va videoaloqa uchun qulay</span><span class="t-en">Smooth for gaming and video calls</span><span class="t-ru">Комфортно для игр и звонков</span><span class="t-es">Ideal para juegos y videollamadas</span><span class="t-de">Gut für Gaming & Videoanrufe</span><span class="t-fr">Idéal pour jeux et visioconférence</span><span class="t-tr">Oyun ve görüntülü görüşme için ideal</span><span class="t-ar">مناسب للألعاب ومكالمات الفيديو</span><span class="t-zh">适合在线游戏与视频通话</span><span class="t-ja">オンラインゲームや通話に快適</span>
+                        </small>
+                    </div>
+
+                    <div class="scan-card">
+                        <span class="scan-label">
+                            <span class="t-uz">Xotira (RAM) Holati</span><span class="t-en">Memory (RAM) Usage</span><span class="t-ru">Загрузка памяти (RAM)</span><span class="t-es">Uso de memoria (RAM)</span><span class="t-de">Arbeitsspeicher (RAM)</span><span class="t-fr">Utilisation mémoire (RAM)</span><span class="t-tr">Bellek (RAM) Durumu</span><span class="t-ar">حالة الذاكرة (RAM)</span><span class="t-zh">内存 (RAM) 占用</span><span class="t-ja">メモリ (RAM) 状態</span>
+                        </span>
+                        <strong>40% – 75%</strong>
+                        <small>
+                            <span class="t-uz">Fon jarayonlari me'yorida ishlaganda</span><span class="t-en">When background tasks run normally</span><span class="t-ru">При нормальной работе фоновых задач</span><span class="t-es">Con procesos en segundo plano normales</span><span class="t-de">Bei normalem Hintergrundbetrieb</span><span class="t-fr">Avec processus normaux en arrière-plan</span><span class="t-tr">Arka plan görevleri normalken</span><span class="t-ar">عند عمل مهام الخلفية بشكل طبيعي</span><span class="t-zh">后台进程运行正常时的水平</span><span class="t-ja">バックグラウンド処理が正常時</span>
+                        </small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. INTERAKTIV DIAGNOSTIKA USTASI (CSS INTERAKTIV) -->
+            <section class="wizard-bolimi" id="wizard">
+                <div class="bolim-sarlavha">
+                    <span class="bolim-tag">
+                        <span class="t-uz">Tekshiruv tizimi</span><span class="t-en">Smart Check</span><span class="t-ru">Система проверки</span><span class="t-es">Sistema de revisión</span><span class="t-de">Prüfsystem</span><span class="t-fr">Système de contrôle</span><span class="t-tr">Kontrol Sistemi</span><span class="t-ar">نظام الفحص</span><span class="t-zh">智能检查系统</span><span class="t-ja">チェックシステム</span>
+                    </span>
+                    <h2>
+                        <span class="t-uz">Kompyuter holatini va tezkor yechimlarni ko'ring</span>
+                        <span class="t-en">Check PC Health & Instant Fixes</span>
+                        <span class="t-ru">Проверьте состояние ПК и быстрые решения</span>
+                        <span class="t-es">Revisa el estado de tu PC y soluciones rápidas</span>
+                        <span class="t-de">PC-Zustand & schnelle Lösungen prüfen</span>
+                        <span class="t-fr">Vérifiez l'état du PC et les solutions rapides</span>
+                        <span class="t-tr">Bilgisayar durumunu ve hızlı çözümleri görün</span>
+                        <span class="t-ar">افحص حالة الكمبيوتر والحلول السريعة</span>
+                        <span class="t-zh">查看电脑状态和快速修复方案</span>
+                        <span class="t-ja">PCの状態とクイック解決策を確認</span>
+                    </h2>
+                    <p>
+                        <span class="t-uz">Qurilmangizda kuzatilayotgan belgilarni belgilang — kerakli tavsiyalar o'ng tomonda ajralib ko'rsatiladi.</span>
+                        <span class="t-en">Select the symptoms on your device — matching recommendations will highlight on the right.</span>
+                        <span class="t-ru">Отметьте симптомы на вашем устройстве — нужные советы подсветятся справа.</span>
+                        <span class="t-es">Marca los síntomas en tu equipo — las recomendaciones se resaltarán a la derecha.</span>
+                        <span class="t-de">Markieren Sie die Symptome Ihres Geräts — passende Tipps werden rechts hervorgehoben.</span>
+                        <span class="t-fr">Cochez les symptômes observés — les conseils correspondants s'illuminent à droite.</span>
+                        <span class="t-tr">Cihazınızdaki belirtileri işaretleyin — ilgili öneriler sağda vurgulanacaktır.</span>
+                        <span class="t-ar">حدد الأعراض الموجودة في جهازك — ستظهر التوصيات المناسبة مميزة على اليمين.</span>
+                        <span class="t-zh">勾选您设备上的症状 — 右侧将高亮显示对应的解决建议。</span>
+                        <span class="t-ja">症状にチェックを入れると、右側の該当する解決策が強調表示されます。</span>
+                    </p>
+                </div>
+
+                <div class="wizard-box">
+                    <input type="checkbox" id="wiz-1" class="wiz-hidden-check">
+                    <input type="checkbox" id="wiz-2" class="wiz-hidden-check">
+                    <input type="checkbox" id="wiz-3" class="wiz-hidden-check">
+                    <input type="checkbox" id="wiz-4" class="wiz-hidden-check">
+                    <input type="checkbox" id="wiz-5" class="wiz-hidden-check">
+                    <input type="checkbox" id="wiz-6" class="wiz-hidden-check">
+
+                    <div class="wizard-savollar">
+                        <label class="wiz-check lbl-w1" for="wiz-1">
+                            <span class="fake-box">✓</span>
+                            <span>
+                                <span class="t-uz">Kompyuter sekin ochiladi va dasturlar qotib qoladi</span>
+                                <span class="t-en">PC boots slowly and apps freeze</span>
+                                <span class="t-ru">ПК долго включается и программы зависают</span>
+                                <span class="t-es">El PC inicia lento y las apps se congelan</span>
+                                <span class="t-de">PC startet langsam und Apps frieren ein</span>
+                                <span class="t-fr">Le PC démarre lentement et les applis se figent</span>
+                                <span class="t-tr">Bilgisayar yavaş açılıyor ve uygulamalar donuyor</span>
+                                <span class="t-ar">الكمبيوتر يقلع ببطء والتطبيقات تتجمد</span>
+                                <span class="t-zh">电脑开机慢且软件卡顿</span>
+                                <span class="t-ja">PCの起動が遅く、アプリが固まる</span>
+                            </span>
+                        </label>
+
+                        <label class="wiz-check lbl-w2" for="wiz-2">
+                            <span class="fake-box">✓</span>
+                            <span>
+                                <span class="t-uz">Wi-Fi ulangan, lekin internet yoki saytlar ochilmaydi</span>
+                                <span class="t-en">Wi-Fi is connected, but websites won't load</span>
+                                <span class="t-ru">Wi-Fi подключен, но сайты не открываются</span>
+                                <span class="t-es">Wi-Fi conectado, pero no cargan las webs</span>
+                                <span class="t-de">WLAN verbunden, aber Seiten laden nicht</span>
+                                <span class="t-fr">Wi-Fi connecté mais les sites ne chargent pas</span>
+                                <span class="t-tr">Wi-Fi bağlı ama internet veya siteler açılmıyor</span>
+                                <span class="t-ar">Wi-Fi متصل لكن المواقع لا تفتح</span>
+                                <span class="t-zh">已连接 Wi-Fi，但无法打开网页或网络</span>
+                                <span class="t-ja">Wi-Fi接続済みだがサイトが開かない</span>
+                            </span>
+                        </label>
+
+                        <label class="wiz-check lbl-w3" for="wiz-3">
+                            <span class="fake-box">✓</span>
+                            <span>
+                                <span class="t-uz">Qurilma tez qiziydi va ventilyator baland ovoz chiqaradi</span>
+                                <span class="t-en">Device overheats quickly and fans spin loudly</span>
+                                <span class="t-ru">Устройство греется и кулеры шумят</span>
+                                <span class="t-es">El equipo se calienta rápido y los ventiladores suenan</span>
+                                <span class="t-de">Gerät überhitzt schnell und Lüfter sind laut</span>
+                                <span class="t-fr">L'appareil chauffe vite et les ventilateurs sont bruyants</span>
+                                <span class="t-tr">Cihaz çabuk ısınıyor ve fanlar yüksek ses çıkarıyor</span>
+                                <span class="t-ar">الجهاز يسخن بسرعة والمراوح تصدر ضوضاء</span>
+                                <span class="t-zh">设备容易发热且风扇噪音大</span>
+                                <span class="t-ja">本体がすぐ熱くなり、ファンの音が大きい</span>
+                            </span>
+                        </label>
+
+                        <label class="wiz-check lbl-w4" for="wiz-4">
+                            <span class="fake-box">✓</span>
+                            <span>
+                                <span class="t-uz">Ko'k ekran (BSOD) yoki kutilmagan qayta yuklanish bo'ladi</span>
+                                <span class="t-en">Blue Screen (BSOD) or unexpected reboots occur</span>
+                                <span class="t-ru">Появляется синий экран (BSOD) или перезагрузка</span>
+                                <span class="t-es">Pantalla azul (BSOD) o reinicios inesperados</span>
+                                <span class="t-de">Bluescreen (BSOD) oder unerwartete Neustarts</span>
+                                <span class="t-fr">Écran bleu (BSOD) ou redémarrages inattendus</span>
+                                <span class="t-tr">Mavi ekran (BSOD) veya beklenmeyen yeniden başlatmalar</span>
+                                <span class="t-ar">تظهر شاشة الموت الزرقاء أو إعادة تشغيل مفاجئة</span>
+                                <span class="t-zh">出现蓝屏 (BSOD) 或意外重启</span>
+                                <span class="t-ja">ブルースクリーン(BSOD)や予期せぬ再起動が起きる</span>
+                            </span>
+                        </label>
+
+                        <label class="wiz-check lbl-w5" for="wiz-5">
+                            <span class="fake-box">✓</span>
+                            <span>
+                                <span class="t-uz">C: diskda bo'sh joy 15% dan kam qolgan</span>
+                                <span class="t-en">Less than 15% free space left on C: drive</span>
+                                <span class="t-ru">На диске C: осталось меньше 15% места</span>
+                                <span class="t-es">Queda menos del 15% de espacio libre en C:</span>
+                                <span class="t-de">Weniger als 15% freier Speicher auf Laufwerk C:</span>
+                                <span class="t-fr">Moins de 15 % d'espace libre sur le disque C:</span>
+                                <span class="t-tr">C: sürücüsünde %15'ten az boş alan kaldı</span>
+                                <span class="t-ar">تبقى أقل من 15% مساحة فارغة على القرص C:</span>
+                                <span class="t-zh">C 盘可用空间不足 15%</span>
+                                <span class="t-ja">Cドライブの空き容量が15%未満</span>
+                            </span>
+                        </label>
+
+                        <label class="wiz-check lbl-w6" for="wiz-6">
+                            <span class="fake-box">✓</span>
+                            <span>
+                                <span class="t-uz">Ekran miltillaydi, ovoz yoki Bluetooth uzilib qoladi</span>
+                                <span class="t-en">Screen flickers, audio or Bluetooth drops</span>
+                                <span class="t-ru">Мерцает экран, пропадает звук или Bluetooth</span>
+                                <span class="t-es">Parpadea la pantalla o falla audio/Bluetooth</span>
+                                <span class="t-de">Bildschirm flackert, Ton oder Bluetooth fällt aus</span>
+                                <span class="t-fr">L'écran scintille, l'audio ou le Bluetooth coupe</span>
+                                <span class="t-tr">Ekran titriyor, ses veya Bluetooth kopuyor</span>
+                                <span class="t-ar">الشاشة تومض أو ينقطع الصوت أو البلوتوث</span>
+                                <span class="t-zh">屏幕闪烁，声音或蓝牙断开</span>
+                                <span class="t-ja">画面がちらつく、音声やBluetoothが切れる</span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="wizard-natija">
+                        <div class="health-ring">
+                            <span class="health-score">PRO</span>
+                            <span class="health-sub">
+                                <span class="t-uz">Tizim rejasi</span><span class="t-en">System Plan</span><span class="t-ru">План ПК</span><span class="t-es">Plan PC</span><span class="t-de">PC-Plan</span><span class="t-fr">Plan PC</span><span class="t-tr">PC Planı</span><span class="t-ar">خطة النظام</span><span class="t-zh">系统方案</span><span class="t-ja">診断プラン</span>
+                            </span>
+                        </div>
+                        <h3>
+                            <span class="t-uz">Tezkor Diagnostika Tavsiyalari</span>
+                            <span class="t-en">Instant Diagnostic Recommendations</span>
+                            <span class="t-ru">Быстрые рекомендации по диагностике</span>
+                            <span class="t-es">Recomendaciones rápidas de diagnóstico</span>
+                            <span class="t-de">Schnelle Diagnose-Empfehlungen</span>
+                            <span class="t-fr">Recommandations de diagnostic rapide</span>
+                            <span class="t-tr">Hızlı Tanılama Önerileri</span>
+                            <span class="t-ar">توصيات التشخيص السريعة</span>
+                            <span class="t-zh">快速诊断建议</span>
+                            <span class="t-ja">クイック診断アドバイス</span>
+                        </h3>
+                        <p>
+                            <span class="t-uz">Har bir belgi bo'yicha tasdiqlangan amaliy qadamlar:</span>
+                            <span class="t-en">Verified practical steps for each symptom:</span>
+                            <span class="t-ru">Проверенные шаги для каждого симптома:</span>
+                            <span class="t-es">Pasos prácticos verificados para cada síntoma:</span>
+                            <span class="t-de">Geprüfte Schritte für jedes Symptom:</span>
+                            <span class="t-fr">Étapes pratiques vérifiées pour chaque symptôme :</span>
+                            <span class="t-tr">Her belirti için doğrulanmış adımlar:</span>
+                            <span class="t-ar">خطوات عملية مجربة لكل عرض:</span>
+                            <span class="t-zh">针对每项症状的实用修复步骤：</span>
+                            <span class="t-ja">各症状に対する実践的な修復手順：</span>
+                        </p>
+                        <ul class="wizard-tavsiya">
+                            <li class="tip-1">
+                                <strong>
+                                    <span class="t-uz">RAM/CPU yuklanishi:</span><span class="t-en">RAM/CPU Load:</span><span class="t-ru">Нагрузка RAM/CPU:</span><span class="t-es">Carga RAM/CPU:</span><span class="t-de">RAM/CPU-Last:</span><span class="t-fr">Charge RAM/CPU :</span><span class="t-tr">RAM/CPU Yükü:</span><span class="t-ar">حمل RAM/CPU:</span><span class="t-zh">RAM/CPU 负载：</span><span class="t-ja">RAM/CPU負荷：</span>
+                                </strong>
+                                <span class="t-uz">Task Manager (Ctrl+Shift+Esc) orqali ortiqcha fon jarayonlari va Startup dasturlarini o'chiring.</span>
+                                <span class="t-en">Disable heavy background processes and unnecessary Startup apps via Task Manager (Ctrl+Shift+Esc).</span>
+                                <span class="t-ru">Отключите лишние фоновые процессы и автозагрузку через Диспетчер задач (Ctrl+Shift+Esc).</span>
+                                <span class="t-es">Desactiva procesos pesados en segundo plano e inicio automático en el Administrador de tareas.</span>
+                                <span class="t-de">Deaktivieren Sie unnötige Hintergrundprozesse und Autostart-Apps im Task-Manager (Strg+Umschalt+Esc).</span>
+                                <span class="t-fr">Désactivez les processus lourds en arrière-plan et le démarrage auto via le Gestionnaire des tâches.</span>
+                                <span class="t-tr">Görev Yöneticisi (Ctrl+Shift+Esc) ile gereksiz arka plan işlemlerini ve başlangıç uygulamalarını kapatın.</span>
+                                <span class="t-ar">أوقف العمليات الخلفية الثقيلة وبرامج بدء التشغيل غير الضرورية عبر مدير المهام.</span>
+                                <span class="t-zh">通过任务管理器 (Ctrl+Shift+Esc) 关闭多余后台进程和启动项。</span>
+                                <span class="t-ja">タスクマネージャー（Ctrl+Shift+Esc）で不要な常駐プロセスとスタートアップを無効化します。</span>
+                            </li>
+
+                            <li class="tip-2">
+                                <strong>
+                                    <span class="t-uz">Tarmoq / DNS xatosi:</span><span class="t-en">Network / DNS Error:</span><span class="t-ru">Ошибка сети / DNS:</span><span class="t-es">Error de red / DNS:</span><span class="t-de">Netzwerk- / DNS-Fehler:</span><span class="t-fr">Erreur réseau / DNS :</span><span class="t-tr">Ağ / DNS Hatası:</span><span class="t-ar">خطأ الشبكة / DNS:</span><span class="t-zh">网络 / DNS 错误：</span><span class="t-ja">ネットワーク / DNSエラー：</span>
+                                </strong>
+                                <span class="t-uz">CMD da <code>ipconfig /flushdns</code> va <code>netsh winsock reset</code> buyruqlarini bajaring.</span>
+                                <span class="t-en">Run <code>ipconfig /flushdns</code> and <code>netsh winsock reset</code> in Command Prompt.</span>
+                                <span class="t-ru">Выполните в CMD команды <code>ipconfig /flushdns</code> и <code>netsh winsock reset</code>.</span>
+                                <span class="t-es">Ejecuta en CMD <code>ipconfig /flushdns</code> y <code>netsh winsock reset</code>.</span>
+                                <span class="t-de">Führen Sie in CMD <code>ipconfig /flushdns</code> und <code>netsh winsock reset</code> aus.</span>
+                                <span class="t-fr">Exécutez <code>ipconfig /flushdns</code> et <code>netsh winsock reset</code> dans l'invite de commandes.</span>
+                                <span class="t-tr">CMD üzerinde <code>ipconfig /flushdns</code> ve <code>netsh winsock reset</code> komutlarını çalıştırın.</span>
+                                <span class="t-ar">نفّذ <code>ipconfig /flushdns</code> و <code>netsh winsock reset</code> في موجه الأوامر.</span>
+                                <span class="t-zh">在命令提示符中运行 <code>ipconfig /flushdns</code> 和 <code>netsh winsock reset</code>。</span>
+                                <span class="t-ja">コマンドプロンプトで <code>ipconfig /flushdns</code> と <code>netsh winsock reset</code> を実行します。</span>
+                            </li>
+
+                            <li class="tip-3">
+                                <strong>
+                                    <span class="t-uz">Harorat / Sovutish:</span><span class="t-en">Thermal / Cooling:</span><span class="t-ru">Температура / Охлаждение:</span><span class="t-es">Temperatura / Refrigeración:</span><span class="t-de">Temperatur / Kühlung:</span><span class="t-fr">Température / Refroidissement :</span><span class="t-tr">Sıcaklık / Soğutma:</span><span class="t-ar">الحرارة / التبريد:</span><span class="t-zh">温度 / 散热：</span><span class="t-ja">温度 / 冷却：</span>
+                                </strong>
+                                <span class="t-uz">Ventilyator teshiklarini tozalang, noutbukni qattiq sirtga qo'ying va Balanced rejimini tanlang.</span>
+                                <span class="t-en">Clean air vents, place the laptop on a hard flat surface, and use Balanced power mode.</span>
+                                <span class="t-ru">Очистите вентиляционные отверстия, поставьте ноутбук на твёрдую поверхность и выберите Balanced.</span>
+                                <span class="t-es">Limpia las rejillas, coloca el portátil en superficie firme y usa el modo Equilibrado.</span>
+                                <span class="t-de">Lüftungsschlitze reinigen, Laptop auf harte Fläche stellen und Ausbalanciert wählen.</span>
+                                <span class="t-fr">Nettoyez les grilles, posez le PC sur une surface dure et utilisez le mode Normal.</span>
+                                <span class="t-tr">Havalandırma kanallarını temizleyin, dizüstünü sert zemine koyun ve Dengeli modu seçin.</span>
+                                <span class="t-ar">نظّف فتحات التهوية وضع الجهاز على سطح صلب واختر وضع الطاقة المتوازن.</span>
+                                <span class="t-zh">清理散热孔，将笔记本放在坚硬平面上，并切换至平衡电源模式。</span>
+                                <span class="t-ja">通気口を掃除し、硬い平らな面に置いてバランス電源モードを選択します。</span>
+                            </li>
+
+                            <li class="tip-4">
+                                <strong>
+                                    <span class="t-uz">Tizim fayllari / BSOD:</span><span class="t-en">System Files / BSOD:</span><span class="t-ru">Системные файлы / BSOD:</span><span class="t-es">Archivos del sistema / BSOD:</span><span class="t-de">Systemdateien / BSOD:</span><span class="t-fr">Fichiers système / BSOD :</span><span class="t-tr">Sistem Dosyaları / BSOD:</span><span class="t-ar">ملفات النظام / BSOD:</span><span class="t-zh">系统文件 / 蓝屏：</span><span class="t-ja">システムファイル / BSOD：</span>
+                                </strong>
+                                <span class="t-uz">Administrator CMD da <code>sfc /scannow</code> va <code>DISM /Online /Cleanup-Image /RestoreHealth</code> bajaring.</span>
+                                <span class="t-en">Run <code>sfc /scannow</code> and <code>DISM /Online /Cleanup-Image /RestoreHealth</code> as Administrator.</span>
+                                <span class="t-ru">Запустите от имени администратора <code>sfc /scannow</code> и <code>DISM /Online /Cleanup-Image /RestoreHealth</code>.</span>
+                                <span class="t-es">Ejecuta como administrador <code>sfc /scannow</code> y <code>DISM /Online /Cleanup-Image /RestoreHealth</code>.</span>
+                                <span class="t-de">Führen Sie als Admin <code>sfc /scannow</code> und <code>DISM /Online /Cleanup-Image /RestoreHealth</code> aus.</span>
+                                <span class="t-fr">Lancez en administrateur <code>sfc /scannow</code> et <code>DISM /Online /Cleanup-Image /RestoreHealth</code>.</span>
+                                <span class="t-tr">Yönetici CMD'de <code>sfc /scannow</code> ve <code>DISM /Online /Cleanup-Image /RestoreHealth</code> çalıştırın.</span>
+                                <span class="t-ar">شغّل كمسؤول <code>sfc /scannow</code> و <code>DISM /Online /Cleanup-Image /RestoreHealth</code>.</span>
+                                <span class="t-zh">以管理员身份运行 <code>sfc /scannow</code> 和 <code>DISM /Online /Cleanup-Image /RestoreHealth</code>。</span>
+                                <span class="t-ja">管理者CMDで <code>sfc /scannow</code> と <code>DISM /Online /Cleanup-Image /RestoreHealth</code> を実行します。</span>
+                            </li>
+
+                            <li class="tip-5">
+                                <strong>
+                                    <span class="t-uz">Disk xotirasi to'lishi:</span><span class="t-en">Disk Space Full:</span><span class="t-ru">Нехватка места на диске:</span><span class="t-es">Espacio de disco lleno:</span><span class="t-de">Speicherplatz voll:</span><span class="t-fr">Disque saturé :</span><span class="t-tr">Disk Alanı Dolu:</span><span class="t-ar">امتلاء مساحة القرص:</span><span class="t-zh">磁盘空间不足：</span><span class="t-ja">ディスク容量不足：</span>
+                                </strong>
+                                <span class="t-uz">Win+R orqali <code>%temp%</code> va <code>cleanmgr</code> vositasi bilan keshni tozalang.</span>
+                                <span class="t-en">Clear temporary files via Win+R <code>%temp%</code> and run <code>cleanmgr</code>.</span>
+                                <span class="t-ru">Очистите временные файлы через Win+R <code>%temp%</code> и запустите <code>cleanmgr</code>.</span>
+                                <span class="t-es">Limpia archivos temporales con Win+R <code>%temp%</code> y ejecuta <code>cleanmgr</code>.</span>
+                                <span class="t-de">Löschen Sie Temp-Dateien über Win+R <code>%temp%</code> und starten Sie <code>cleanmgr</code>.</span>
+                                <span class="t-fr">Supprimez les fichiers temporaires via Win+R <code>%temp%</code> et lancez <code>cleanmgr</code>.</span>
+                                <span class="t-tr">Win+R ile <code>%temp%</code> açın ve <code>cleanmgr</code> ile gereksiz dosyaları temizleyin.</span>
+                                <span class="t-ar">احذف الملفات المؤقتة عبر Win+R <code>%temp%</code> وشغّل <code>cleanmgr</code>.</span>
+                                <span class="t-zh">通过 Win+R 打开 <code>%temp%</code> 清理缓存，并运行 <code>cleanmgr</code> 磁盘清理。</span>
+                                <span class="t-ja">Win+Rで <code>%temp%</code> を開き、<code>cleanmgr</code> で不要ファイルを削除します。</span>
+                            </li>
+
+                            <li class="tip-6">
+                                <strong>
+                                    <span class="t-uz">Drayver ziddiyati:</span><span class="t-en">Driver Conflict:</span><span class="t-ru">Конфликт драйверов:</span><span class="t-es">Conflicto de controladores:</span><span class="t-de">Treiberkonflikt:</span><span class="t-fr">Conflit de pilotes :</span><span class="t-tr">Sürücü Çakışması:</span><span class="t-ar">تعارض التعريفات:</span><span class="t-zh">驱动冲突：</span><span class="t-ja">ドライバ競合：</span>
+                                </strong>
+                                <span class="t-uz"><code>Win+Ctrl+Shift+B</code> bilan videodrayverni yangilang va Device Manager'dan drayverlarni tekshiring.</span>
+                                <span class="t-en">Reset graphics driver with <code>Win+Ctrl+Shift+B</code> and check Device Manager.</span>
+                                <span class="t-ru">Сбросьте видеодрайвер сочетанием <code>Win+Ctrl+Shift+B</code> и проверьте Диспетчер устройств.</span>
+                                <span class="t-es">Reinicia el driver gráfico con <code>Win+Ctrl+Shift+B</code> y revisa el Administrador de dispositivos.</span>
+                                <span class="t-de">Grafiktreiber mit <code>Win+Strg+Umschalt+B</code> neu laden und Geräte-Manager prüfen.</span>
+                                <span class="t-fr">Réinitialisez le pilote vidéo via <code>Win+Ctrl+Shift+B</code> et vérifiez le Gestionnaire de périphériques.</span>
+                                <span class="t-tr"><code>Win+Ctrl+Shift+B</code> ile ekran sürücüsünü yenileyin ve Aygıt Yöneticisi'ni kontrol edin.</span>
+                                <span class="t-ar">أعد ضبط تعريف الشاشة عبر <code>Win+Ctrl+Shift+B</code> وتحقق من إدارة الأجهزة.</span>
+                                <span class="t-zh">按 <code>Win+Ctrl+Shift+B</code> 重置显卡驱动，并在设备管理器中检查异常驱动。</span>
+                                <span class="t-ja"><code>Win+Ctrl+Shift+B</code> でディスプレイ ドライバをリセットし、デバイスマネージャーを確認します。</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. BATAFSIL MUAMMOLAR VA YECHIMLAR BAZASI -->
+            <section class="baza-bolimi" id="baza">
+                <div class="bolim-sarlavha">
+                    <span class="bolim-tag">
+                        <span class="t-uz">To'liq ma'lumotlar ombori</span><span class="t-en">Knowledge Repository</span><span class="t-ru">Полная база знаний</span><span class="t-es">Repositorio completo</span><span class="t-de">Wissensdatenbank</span><span class="t-fr">Base de connaissances</span><span class="t-tr">Bilgi Deposu</span><span class="t-ar">مستودع المعلومات</span><span class="t-zh">完整知识库</span><span class="t-ja">完全ナレッジベース</span>
+                    </span>
+                    <h2>
+                        <span class="t-uz">Muammolar va yechimlar bazasi</span>
+                        <span class="t-en">Issues & Solutions Database</span>
+                        <span class="t-ru">База проблем и решений</span>
+                        <span class="t-es">Base de problemas y soluciones</span>
+                        <span class="t-de">Probleme & Lösungsdatenbank</span>
+                        <span class="t-fr">Base de problèmes et solutions</span>
+                        <span class="t-tr">Sorunlar ve Çözümler Veritabanı</span>
+                        <span class="t-ar">قاعدة المشاكل والحلول</span>
+                        <span class="t-zh">问题与解决方案库</span>
+                        <span class="t-ja">問題と解決策データベース</span>
+                    </h2>
+                    <p>
+                        <span class="t-uz">Eng ko'p uchraydigan nosozliklar va ularni bartaraf etishning aniq bosqichlari.</span>
+                        <span class="t-en">Common hardware, OS, and network issues with clear step-by-step fixes.</span>
+                        <span class="t-ru">Частые неисправности и пошаговые инструкции по их устранению.</span>
+                        <span class="t-es">Problemas habituales y pasos claros para solucionarlos.</span>
+                        <span class="t-de">Häufige Störungen und klare Schritt-für-Schritt-Lösungen.</span>
+                        <span class="t-fr">Problèmes courants et étapes claires pour les résoudre.</span>
+                        <span class="t-tr">En sık karşılaşılan sorunlar ve adım adım çözüm yolları.</span>
+                        <span class="t-ar">أكثر الأعطال شيوعًا وخطوات واضحة لحلها.</span>
+                        <span class="t-zh">常见电脑故障及清晰的分步排查与修复指南。</span>
+                        <span class="t-ja">よくあるPCトラブルと明確なステップ別解決手順。</span>
+                    </p>
+                </div>
+
+                <div class="baza-grid">
+                    <article class="baza-card">
+                        <div class="baza-card-top">
+                            <span class="kat-pill">
+                                <span class="t-uz">Tezlik & RAM</span><span class="t-en">Speed & RAM</span><span class="t-ru">Скорость и RAM</span><span class="t-es">Velocidad y RAM</span><span class="t-de">Tempo & RAM</span><span class="t-fr">Vitesse & RAM</span><span class="t-tr">Hız ve RAM</span><span class="t-ar">السرعة والذاكرة</span><span class="t-zh">性能与内存</span><span class="t-ja">速度とメモリ</span>
+                            </span>
+                            <span class="meta-pill">
+                                <span class="t-uz">Oson • 3 daqiqa</span><span class="t-en">Easy • 3 min</span><span class="t-ru">Легко • 3 мин</span><span class="t-es">Fácil • 3 min</span><span class="t-de">Leicht • 3 Min.</span><span class="t-fr">Facile • 3 min</span><span class="t-tr">Kolay • 3 dk</span><span class="t-ar">سهل • 3 دقائق</span><span class="t-zh">简单 • 3分钟</span><span class="t-ja">簡単 • 3分</span>
+                            </span>
+                        </div>
+                        <h4>
+                            <span class="t-uz">CPU 100% yuklanishi va ventilyator shovqini</span>
+                            <span class="t-en">100% CPU Usage & Loud Fan Noise</span>
+                            <span class="t-ru">Загрузка CPU 100% и шум кулеров</span>
+                            <span class="t-es">CPU al 100% y ruido de ventiladores</span>
+                            <span class="t-de">100% CPU-Auslastung & laute Lüfter</span>
+                            <span class="t-fr">CPU à 100 % et bruit des ventilateurs</span>
+                            <span class="t-tr">%100 CPU Kullanımı ve Fan Gürültüsü</span>
+                            <span class="t-ar">استخدام المعالج 100% وضوضاء المراوح</span>
+                            <span class="t-zh">CPU 占用 100% 且风扇狂转</span>
+                            <span class="t-ja">CPU使用率100%とファンの爆音</span>
+                        </h4>
+                        <p>
+                            <span class="t-uz">Fon jarayonlari protsessorni band qilib qo'yganda qo'llaniladi.</span>
+                            <span class="t-en">Use when background processes overload the processor.</span>
+                            <span class="t-ru">Применяется, когда фоновые процессы нагружают процессор.</span>
+                            <span class="t-es">Útil cuando procesos en segundo plano saturan la CPU.</span>
+                            <span class="t-de">Hilft, wenn Hintergrundprozesse die CPU auslasten.</span>
+                            <span class="t-fr">Utile lorsque des processus d'arrière-plan saturent le CPU.</span>
+                            <span class="t-tr">Arka plan işlemleri işlemciyi zorladığında uygulanır.</span>
+                            <span class="t-ar">يُستخدم عندما تستهلك العمليات الخلفية المعالج بالكامل.</span>
+                            <span class="t-zh">适用于后台进程占满处理器资源的场景。</span>
+                            <span class="t-ja">バックグラウンド処理がCPUを圧迫している時に有効です。</span>
+                        </p>
+                        <ol class="card-steps">
+                            <li>
+                                <span class="t-uz">Ctrl + Shift + Esc bosib Task Manager'ni oching.</span><span class="t-en">Press Ctrl + Shift + Esc to open Task Manager.</span><span class="t-ru">Нажмите Ctrl + Shift + Esc для открытия Диспетчера задач.</span><span class="t-es">Pulsa Ctrl + Shift + Esc para abrir el Administrador de tareas.</span><span class="t-de">Drücken Sie Strg + Umschalt + Esc für den Task-Manager.</span><span class="t-fr">Appuyez sur Ctrl + Maj + Échap pour ouvrir le Gestionnaire.</span><span class="t-tr">Ctrl + Shift + Esc ile Görev Yöneticisi'ni açın.</span><span class="t-ar">اضغط Ctrl + Shift + Esc لفتح مدير المهام.</span><span class="t-zh">按 Ctrl + Shift + Esc 打开任务管理器。</span><span class="t-ja">Ctrl + Shift + Esc でタスクマネージャーを開きます。</span>
+                            </li>
+                            <li>
+                                <span class="t-uz">CPU ustunini bosib eng ko'p resurs olayotgan jarayonni toping.</span><span class="t-en">Sort by CPU column to find the heaviest process.</span><span class="t-ru">Отсортируйте по столбцу CPU, чтобы найти тяжелый процесс.</span><span class="t-es">Ordena por columna CPU para ver el proceso más pesado.</span><span class="t-de">Nach CPU-Spalte sortieren, um den Hauptverbraucher zu finden.</span><span class="t-fr">Triez par colonne CPU pour repérer le processus gourmand.</span><span class="t-tr">CPU sütununa tıklayarak en çok kaynak tüketen işlemi bulun.</span><span class="t-ar">رتّب حسب عمود المعالج لمعرفة العملية الأكثر استهلاكًا.</span><span class="t-zh">按 CPU 列排序，找出占用最高的进程。</span><span class="t-ja">CPU列で並び替えて、最も負荷の高いプロセスを探します。</span>
+                            </li>
+                            <li>
+                                <span class="t-uz">Keraksiz dasturni tanlab End Task bosing.</span><span class="t-en">Select the unwanted app and click End Task.</span><span class="t-ru">Выберите лишнюю программу и нажмите «Снять задачу».</span><span class="t-es">Selecciona la app innecesaria y haz clic en Finalizar tarea.</span><span class="t-de">Unnötige App wählen und auf „Task beenden“ klicken.</span><span class="t-fr">Sélectionnez l'application inutile et cliquez sur Fin de tâche.</span><span class="t-tr">Gereksiz uygulamayı seçip Görevi Sonlandır'a basın.</span><span class="t-ar">حدّد التطبيق غير المطلوب واضغط إنهاء المهمة.</span><span class="t-zh">选中多余程序并点击“结束任务”。</span><span class="t-ja">不要なアプリを選んで「タスクの終了」を押します。</span>
+                            </li>
+                        </ol>
+                    </article>
+
+                    <article class="baza-card">
+                        <div class="baza-card-top">
+                            <span class="kat-pill">
+                                <span class="t-uz">Tezlik & RAM</span><span class="t-en">Speed & RAM</span><span class="t-ru">Скорость и RAM</span><span class="t-es">Velocidad y RAM</span><span class="t-de">Tempo & RAM</span><span class="t-fr">Vitesse & RAM</span><span class="t-tr">Hız ve RAM</span><span class="t-ar">السرعة والذاكرة</span><span class="t-zh">性能与内存</span><span class="t-ja">速度とメモリ</span>
+                            </span>
+                            <span class="meta-pill">
+                                <span class="t-uz">Oson • 4 daqiqa</span><span class="t-en">Easy • 4 min</span><span class="t-ru">Легко • 4 мин</span><span class="t-es">Fácil • 4 min</span><span class="t-de">Leicht • 4 Min.</span><span class="t-fr">Facile • 4 min</span><span class="t-tr">Kolay • 4 dk</span><span class="t-ar">سهل • 4 دقائق</span><span class="t-zh">简单 • 4分钟</span><span class="t-ja">簡単 • 4分</span>
+                            </span>
+                        </div>
+                        <h4>
+                            <span class="t-uz">RAM xotirasi 90%+ to'lib qolishi</span>
+                            <span class="t-en">RAM Usage Spiking Above 90%</span>
+                            <span class="t-ru">Заполнение оперативной памяти выше 90%</span>
+                            <span class="t-es">Memoria RAM por encima del 90%</span>
+                            <span class="t-de">RAM-Auslastung über 90%</span>
+                            <span class="t-fr">Mémoire RAM dépassant 90 %</span>
+                            <span class="t-tr">RAM Kullanımının %90 Üzerine Çıkması</span>
+                            <span class="t-ar">ارتفاع استهلاك الذاكرة RAM فوق 90%</span>
+                            <span class="t-zh">内存 (RAM) 占用超过 90%</span>
+                            <span class="t-ja">メモリ使用率が90%以上に急上昇</span>
+                        </h4>
+                        <p>
+                            <span class="t-uz">Brauzer tablari va xotira sizishi muammosini kamaytiradi.</span>
+                            <span class="t-en">Reduces heavy browser tabs and memory leaks.</span>
+                            <span class="t-ru">Снижает нагрузку от вкладок браузера и утечек памяти.</span>
+                            <span class="t-es">Reduce pestañas pesadas del navegador y fugas de memoria.</span>
+                            <span class="t-de">Reduziert viele Browser-Tabs und Speicherlecks.</span>
+                            <span class="t-fr">Réduit les onglets lourds et les fuites mémoire.</span>
+                            <span class="t-tr">Tarayıcı sekmeleri ve bellek sızıntılarını azaltır.</span>
+                            <span class="t-ar">يقلل من ضغط علامات التبويب وتسرب الذاكرة.</span>
+                            <span class="t-zh">缓解浏览器标签页过多及内存泄漏问题。</span>
+                            <span class="t-ja">ブラウザのタブ過多やメモリリークを軽減します。</span>
+                        </p>
+                        <ol class="card-steps">
+                            <li>
+                                <span class="t-uz">Brauzerda Shift + Esc bosib og'ir tab'larni yoping.</span><span class="t-en">Press Shift + Esc in browser to close heavy tabs.</span><span class="t-ru">Нажмите Shift + Esc в браузере и закройте тяжелые вкладки.</span><span class="t-es">Pulsa Shift + Esc en el navegador para cerrar pestañas pesadas.</span><span class="t-de">Im Browser Umschalt + Esc drücken und schwere Tabs schließen.</span><span class="t-fr">Dans le navigateur, faites Maj + Échap pour fermer les onglets lourds.</span><span class="t-tr">Tarayıcıda Shift + Esc ile ağır sekmeleri kapatın.</span><span class="t-ar">اضغط Shift + Esc في المتصفح لإغلاق التبويبات الثقيلة.</span><span class="t-zh">在浏览器按 Shift + Esc 关闭高占用标签页。</span><span class="t-ja">ブラウザで Shift + Esc を押し、重いタブを閉じます。</span>
+                            </li>
+                            <li>
+                                <span class="t-uz">Kompyuterni to'liq Restart qiling.</span><span class="t-en">Perform a full Restart rather than Shut Down.</span><span class="t-ru">Выполните именно перезагрузку (Restart), а не выключение.</span><span class="t-es">Haz un reinicio completo en lugar de solo apagar.</span><span class="t-de">Führen Sie einen vollständigen Neustart statt Herunterfahren durch.</span><span class="t-fr">Effectuez un redémarrage complet plutôt qu'un simple arrêt.</span><span class="t-tr">Kapatmak yerine tam Yeniden Başlatma (Restart) yapın.</span><span class="t-ar">قم بإعادة تشغيل كاملة بدلًا من الإيقاف العادي.</span><span class="t-zh">执行完整的“重新启动”而非仅关机。</span><span class="t-ja">シャットダウンではなく「再起動」を実行します。</span>
+                            </li>
+                            <li>
+                                <span class="t-uz">Startup ro'yxatidan keraksiz dasturlarni o'chiring.</span><span class="t-en">Disable unneeded startup programs.</span><span class="t-ru">Отключите ненужные программы в автозагрузке.</span><span class="t-es">Desactiva programas de inicio innecesarios.</span><span class="t-de">Überflüssige Autostart-Programme deaktivieren.</span><span class="t-fr">Désactivez les programmes inutiles au démarrage.</span><span class="t-tr">Gereksiz başlangıç programlarını devre dışı bırakın.</span><span class="t-ar">عطّل برامج بدء التشغيل غير الضرورية.</span><span class="t-zh">禁用不必要的开机自启程序。</span><span class="t-ja">不要なスタートアップアプリを無効化します。</span>
+                            </li>
+                        </ol>
+                    </article>
+
+                    <article class="baza-card">
+                        <div class="baza-card-top">
+                            <span class="kat-pill">
+                                <span class="t-uz">Internet & Wi-Fi</span><span class="t-en">Internet & Wi-Fi</span><span class="t-ru">Интернет и Wi-Fi</span><span class="t-es">Internet y Wi-Fi</span><span class="t-de">Internet & WLAN</span><span class="t-fr">Internet & Wi-Fi</span><span class="t-tr">İnternet ve Wi-Fi</span><span class="t-ar">الإنترنت و Wi-Fi</span><span class="t-zh">网络与 Wi-Fi</span><span class="t-ja">ネットとWi-Fi</span>
+                            </span>
+                            <span class="meta-pill">
+                                <span class="t-uz">Oson • 3 daqiqa</span><span class="t-en">Easy • 3 min</span><span class="t-ru">Легко • 3 мин</span><span class="t-es">Fácil • 3 min</span><span class="t-de">Leicht • 3 Min.</span><span class="t-fr">Facile • 3 min</span><span class="t-tr">Kolay • 3 dk</span><span class="t-ar">سهل • 3 دقائق</span><span class="t-zh">简单 • 3分钟</span><span class="t-ja">簡単 • 3分</span>
+                            </span>
+                        </div>
+                        <h4>
+                            <span class="t-uz">Wi-Fi ulangan, lekin saytlar ochilmaydi</span>
+                            <span class="t-en">Wi-Fi Connected, No Internet Access</span>
+                            <span class="t-ru">Wi-Fi подключен, но нет доступа в интернет</span>
+                            <span class="t-es">Wi-Fi conectado pero sin acceso a internet</span>
+                            <span class="t-de">WLAN verbunden, aber kein Internetzugriff</span>
+                            <span class="t-fr">Wi-Fi connecté mais pas d'accès internet</span>
+                            <span class="t-tr">Wi-Fi Bağlı Ama İnternet Erişimi Yok</span>
+                            <span class="t-ar">Wi-Fi متصل ولكن لا يوجد إنترنت</span>
+                            <span class="t-zh">已连上 Wi-Fi 但无法上网</span>
+                            <span class="t-ja">Wi-Fi接続済みだがインターネット不可</span>
+                        </h4>
+                        <p>
+                            <span class="t-uz">DNS va IP manzil xatoliklarini tezkor tiklash usuli.</span>
+                            <span class="t-en">Quickly resets DNS cache and IP lease issues.</span>
+                            <span class="t-ru">Быстро устраняет ошибки DNS и IP-адресации.</span>
+                            <span class="t-es">Soluciona rápido errores de DNS y dirección IP.</span>
+                            <span class="t-de">Behebt schnell DNS-Cache- und IP-Probleme.</span>
+                            <span class="t-fr">Corrige rapidement le cache DNS et l'adresse IP.</span>
+                            <span class="t-tr">DNS önbelleği ve IP hatalarını hızla giderir.</span>
+                            <span class="t-ar">يعالج بسرعة أخطاء DNS وعنوان IP.</span>
+                            <span class="t-zh">快速刷新 DNS 缓存并重置 IP 地址。</span>
+                            <span class="t-ja">DNSキャッシュとIP割り当ての不具合を素早く修復します。</span>
+                        </p>
+                        <ol class="card-steps">
+                            <li>
+                                <span class="t-uz">CMD ni Administrator sifatida oching.</span><span class="t-en">Open Command Prompt as Administrator.</span><span class="t-ru">Откройте командную строку от имени администратора.</span><span class="t-es">Abre el símbolo del sistema como administrador.</span><span class="t-de">Eingabeaufforderung als Administrator öffnen.</span><span class="t-fr">Ouvrez l'invite de commandes en administrateur.</span><span class="t-tr">CMD'yi Yönetici olarak açın.</span><span class="t-ar">افتح موجه الأوامر كمسؤول.</span><span class="t-zh">以管理员身份打开命令提示符。</span><span class="t-ja">管理者としてコマンドプロンプトを開きます。</span>
+                            </li>
+                            <li>
+                                <code>ipconfig /flushdns</code>
+                            </li>
+                            <li>
+                                <code>ipconfig /release && ipconfig /renew</code>
+                            </li>
+                        </ol>
+                    </article>
+
+                    <article class="baza-card">
+                        <div class="baza-card-top">
+                            <span class="kat-pill">
+                                <span class="t-uz">Hardware & Qizish</span><span class="t-en">Hardware & Heat</span><span class="t-ru">Железо и нагрев</span><span class="t-es">Hardware y calor</span><span class="t-de">Hardware & Hitze</span><span class="t-fr">Matériel & Chaleur</span><span class="t-tr">Donanım ve Isınma</span><span class="t-ar">العتاد والحرارة</span><span class="t-zh">硬件与散热</span><span class="t-ja">ハードと発熱</span>
+                            </span>
+                            <span class="meta-pill">
+                                <span class="t-uz">O'rta • 10 daqiqa</span><span class="t-en">Medium • 10 min</span><span class="t-ru">Средне • 10 мин</span><span class="t-es">Medio • 10 min</span><span class="t-de">Mittel • 10 Min.</span><span class="t-fr">Moyen • 10 min</span><span class="t-tr">Orta • 10 dk</span><span class="t-ar">متوسط • 10 دقائق</span><span class="t-zh">中等 • 10分钟</span><span class="t-ja">普通 • 10分</span>
+                            </span>
+                        </div>
+                        <h4>
+                            <span class="t-uz">Noutbuk qizib ketishi (Thermal Throttling)</span>
+                            <span class="t-en">Laptop Overheating & Thermal Throttling</span>
+                            <span class="t-ru">Перегрев ноутбука и троттлинг</span>
+                            <span class="t-es">Sobrecalentamiento de portátil y throttling</span>
+                            <span class="t-de">Laptop-Überhitzung & Thermal Throttling</span>
+                            <span class="t-fr">Surchauffe PC portable et throttling</span>
+                            <span class="t-tr">Dizüstü Bilgisayar Isınması (Throttling)</span>
+                            <span class="t-ar">ارتفاع حرارة اللابتوب وخفض الأداء</span>
+                            <span class="t-zh">笔记本过热与降频 (Thermal Throttling)</span>
+                            <span class="t-ja">ノートPCの過熱とサーマルスロットリング</span>
+                        </h4>
+                        <p>
+                            <span class="t-uz">Harorat keskin oshganda unumdorlik tushishini kamaytiradi.</span>
+                            <span class="t-en">Prevents performance drops caused by high temperatures.</span>
+                            <span class="t-ru">Снижает падение частоты из-за высокой температуры.</span>
+                            <span class="t-es">Evita caídas de rendimiento por exceso de temperatura.</span>
+                            <span class="t-de">Verhindert Leistungsabfall durch Überhitzung.</span>
+                            <span class="t-fr">Limite les baisses de performances liées à la chaleur.</span>
+                            <span class="t-tr">Yüksek sıcaklık kaynaklı performans düşüşünü önler.</span>
+                            <span class="t-ar">يحد من هبوط الأداء الناتج عن ارتفاع الحرارة.</span>
+                            <span class="t-zh">减少高温引发的降频与卡顿现象。</span>
+                            <span class="t-ja">高温によるクロック低下や性能低下を抑えます。</span>
+                        </p>
+                        <ol class="card-steps">
+                            <li>
+                                <span class="t-uz">Havo kirish va chiqish panjaralarini tozalang.</span><span class="t-en">Clean intake and exhaust vents from dust.</span><span class="t-ru">Очистите воздухозаборники и решётки от пыли.</span><span class="t-es">Limpia de polvo las rejillas de entrada y salida.</span><span class="t-de">Luftein- und -auslässe von Staub befreien.</span><span class="t-fr">Dépoussiérez les grilles d'entrée et de sortie d'air.</span><span class="t-tr">Hava giriş ve çıkış ızgaralarındaki tozu temizleyin.</span><span class="t-ar">نظّف فتحات دخول وخروج الهواء من الغبار.</span><span class="t-zh">清理进出风口的积尘。</span><span class="t-ja">吸気・排気口のホコリを取り除きます。</span>
+                            </li>
+                            <li>
+                                <span class="t-uz">Yumshoq mato yoki ko'rpa ustida ishlatmang.</span><span class="t-en">Avoid using on soft fabrics or bedding.</span><span class="t-ru">Не ставьте ноутбук на пледы и мягкие ткани.</span><span class="t-es">No lo uses sobre telas suaves o camas.</span><span class="t-de">Nicht auf weichen Decken oder Stoffen betreiben.</span><span class="t-fr">Évitez les surfaces molles comme les couvertures.</span><span class="t-tr">Yumuşak kumaş veya yatak üzerinde kullanmayın.</span><span class="t-ar">تجنب وضعه على الأقمشة الناعمة أو الفراش.</span><span class="t-zh">避免放在床上或柔软织物上使用。</span><span class="t-ja">布団や柔らかい布の上での使用を避けます。</span>
+                            </li>
+                            <li>
+                                <span class="t-uz">Quvvat rejimini Balanced holatga o'tkazing.</span><span class="t-en">Switch power mode to Balanced.</span><span class="t-ru">Переключите схему питания в режим «Сбалансированная».</span><span class="t-es">Cambia el plan de energía a Equilibrado.</span><span class="t-de">Energieplan auf „Ausbalanciert“ stellen.</span><span class="t-fr">Passez le mode d'alimentation en Normal.</span><span class="t-tr">Güç planını Dengeli moda alın.</span><span class="t-ar">اضبط وضع الطاقة على المتوازن.</span><span class="t-zh">将电源模式调整为“平衡”。</span><span class="t-ja">電源モードを「バランス」に設定します。</span>
+                            </li>
+                        </ol>
+                    </article>
+
+                    <article class="baza-card">
+                        <div class="baza-card-top">
+                            <span class="kat-pill">
+                                <span class="t-uz">Windows & BSOD</span><span class="t-en">Windows & BSOD</span><span class="t-ru">Windows и BSOD</span><span class="t-es">Windows y BSOD</span><span class="t-de">Windows & BSOD</span><span class="t-fr">Windows & BSOD</span><span class="t-tr">Windows ve BSOD</span><span class="t-ar">ويندوز و BSOD</span><span class="t-zh">Windows 与蓝屏</span><span class="t-ja">WindowsとBSOD</span>
+                            </span>
+                            <span class="meta-pill">
+                                <span class="t-uz">Qiyin • 10 daqiqa</span><span class="t-en">Hard • 10 min</span><span class="t-ru">Сложно • 10 мин</span><span class="t-es">Difícil • 10 min</span><span class="t-de">Schwer • 10 Min.</span><span class="t-fr">Difficile • 10 min</span><span class="t-tr">Zor • 10 dk</span><span class="t-ar">صعب • 10 دقائق</span><span class="t-zh">困难 • 10分钟</span><span class="t-ja">上級 • 10分</span>
+                            </span>
+                        </div>
+                        <h4>
+                            <span class="t-uz">Ko'k ekran (BSOD) tez-tez chiqishi</span>
+                            <span class="t-en">Frequent Blue Screen (BSOD) Crashes</span>
+                            <span class="t-ru">Частые синие экраны (BSOD)</span>
+                            <span class="t-es">Pantallas azules (BSOD) frecuentes</span>
+                            <span class="t-de">Häufige Bluescreens (BSOD)</span>
+                            <span class="t-fr">Écrans bleus (BSOD) fréquents</span>
+                            <span class="t-tr">Sık Mavi Ekran (BSOD) Hataları</span>
+                            <span class="t-ar">ظهور شاشة الموت الزرقاء بشكل متكرر</span>
+                            <span class="t-zh">频繁出现蓝屏 (BSOD) 崩溃</span>
+                            <span class="t-ja">ブルースクリーン（BSOD）が頻発する</span>
+                        </h4>
+                        <p>
+                            <span class="t-uz">Tizim fayllari va xotira holatini tekshirish bosqichlari.</span>
+                            <span class="t-en">Steps to verify system files and memory health.</span>
+                            <span class="t-ru">Проверка целостности системных файлов и памяти.</span>
+                            <span class="t-es">Pasos para comprobar archivos del sistema y memoria.</span>
+                            <span class="t-de">Prüfung von Systemdateien und Arbeitsspeicher.</span>
+                            <span class="t-fr">Vérification des fichiers système et de la mémoire.</span>
+                            <span class="t-tr">Sistem dosyaları ve bellek sağlığını kontrol adımları.</span>
+                            <span class="t-ar">خطوات فحص ملفات النظام وسلامة الذاكرة.</span>
+                            <span class="t-zh">检查系统文件完整性与内存状态的步骤。</span>
+                            <span class="t-ja">システムファイルとメモリの健全性を確認する手順。</span>
+                        </p>
+                        <ol class="card-steps">
+                            <li><code>sfc /scannow</code></li>
+                            <li><code>DISM /Online /Cleanup-Image /RestoreHealth</code></li>
+                            <li><code>mdsched.exe</code></li>
+                        </ol>
+                    </article>
+
+                    <article class="baza-card">
+                        <div class="baza-card-top">
+                            <span class="kat-pill">
+                                <span class="t-uz">O'yinlar & GPU</span><span class="t-en">Gaming & GPU</span><span class="t-ru">Игры и GPU</span><span class="t-es">Juegos y GPU</span><span class="t-de">Gaming & GPU</span><span class="t-fr">Jeux & GPU</span><span class="t-tr">Oyun ve GPU</span><span class="t-ar">الألعاب وكرت الشاشة</span><span class="t-zh">游戏与显卡</span><span class="t-ja">ゲームとGPU</span>
+                            </span>
+                            <span class="meta-pill">
+                                <span class="t-uz">O'rta • 6 daqiqa</span><span class="t-en">Medium • 6 min</span><span class="t-ru">Средне • 6 мин</span><span class="t-es">Medio • 6 min</span><span class="t-de">Mittel • 6 Min.</span><span class="t-fr">Moyen • 6 min</span><span class="t-tr">Orta • 6 dk</span><span class="t-ar">متوسط • 6 دقائق</span><span class="t-zh">中等 • 6分钟</span><span class="t-ja">普通 • 6分</span>
+                            </span>
+                        </div>
+                        <h4>
+                            <span class="t-uz">O'yinlarda FPS tushib ketishi (FPS Drop)</span>
+                            <span class="t-en">Game FPS Drops & Stuttering</span>
+                            <span class="t-ru">Падение FPS и фризы в играх</span>
+                            <span class="t-es">Caídas de FPS y tirones en juegos</span>
+                            <span class="t-de">FPS-Einbrüche & Ruckler in Spielen</span>
+                            <span class="t-fr">Chutes de FPS et saccades en jeu</span>
+                            <span class="t-tr">Oyunlarda FPS Düşüşü ve Takılmalar</span>
+                            <span class="t-ar">هبوط FPS وتقطيع الألعاب</span>
+                            <span class="t-zh">游戏掉帧 (FPS Drop) 与卡顿</span>
+                            <span class="t-ja">ゲームのFPS低下とカクつき</span>
+                        </h4>
+                        <p>
+                            <span class="t-uz">Game Mode, GPU sozlamasi va drayverni yangilash.</span>
+                            <span class="t-en">Tune Game Mode, GPU preference, and graphics driver.</span>
+                            <span class="t-ru">Настройка игрового режима, GPU и драйвера.</span>
+                            <span class="t-es">Ajusta Modo Juego, preferencia GPU y controlador.</span>
+                            <span class="t-de">Spielemodus, GPU-Zuweisung und Treiber aktualisieren.</span>
+                            <span class="t-fr">Réglez le mode Jeu, le GPU préféré et le pilote.</span>
+                            <span class="t-tr">Oyun Modu, GPU tercihi ve sürücü güncellemesi.</span>
+                            <span class="t-ar">ضبط وضع اللعب وتفضيل كرت الشاشة وتحديث التعريف.</span>
+                            <span class="t-zh">优化游戏模式、显卡性能偏好并更新显卡驱动。</span>
+                            <span class="t-ja">ゲームモード、GPU設定、ドライバ更新を行います。</span>
+                        </p>
+                        <ol class="card-steps">
+                            <li>
+                                <span class="t-uz">Windows sozlamalarida Game Mode ni yoqing.</span><span class="t-en">Enable Game Mode in Windows Settings.</span><span class="t-ru">Включите «Игровой режим» в параметрах Windows.</span><span class="t-es">Activa el Modo Juego en Configuración de Windows.</span><span class="t-de">Spielemodus in den Windows-Einstellungen aktivieren.</span><span class="t-fr">Activez le mode Jeu dans les paramètres Windows.</span><span class="t-tr">Windows Ayarları'ndan Oyun Modu'nu açın.</span><span class="t-ar">فعّل وضع اللعب في إعدادات ويندوز.</span><span class="t-zh">在 Windows 设置中开启“游戏模式”。</span><span class="t-ja">Windows設定で「ゲームモード」をオンにします。</span>
+                            </li>
+                            <li>
+                                <span class="t-uz">O'yin uchun High Performance GPU ni tanlang.</span><span class="t-en">Set High Performance GPU for the game.</span><span class="t-ru">Выберите высокопроизводительный GPU для игры.</span><span class="t-es">Asigna la GPU de alto rendimiento al juego.</span><span class="t-de">Hochleistungs-GPU für das Spiel festlegen.</span><span class="t-fr">Choisissez le GPU hautes performances pour le jeu.</span><span class="t-tr">Oyun için Yüksek Performans GPU seçin.</span><span class="t-ar">اختر معالج الرسوميات عالي الأداء للعبة.</span><span class="t-zh">为游戏指定“高性能”显卡。</span><span class="t-ja">ゲーム用に「高パフォーマンス」GPUを指定します。</span>
+                            </li>
+                            <li>
+                                <span class="t-uz">GPU drayverini yangilang.</span><span class="t-en">Update your GPU driver.</span><span class="t-ru">Обновите драйвер видеокарты.</span><span class="t-es">Actualiza el controlador gráfico.</span><span class="t-de">Grafikkartentreiber aktualisieren.</span><span class="t-fr">Mettez à jour le pilote graphique.</span><span class="t-tr">Ekran kartı sürücüsünü güncelleyin.</span><span class="t-ar">حدّث تعريف كرت الشاشة.</span><span class="t-zh">更新显卡驱动程序。</span><span class="t-ja">GPUドライバを最新に更新します。</span>
+                            </li>
+                        </ol>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 5. TAYYOR .BAT SKRIPT NAMUNASI -->
+            <section class="script-bolimi" id="script-gen">
+                <div class="bolim-sarlavha">
+                    <span class="bolim-tag">
+                        <span class="t-uz">Avtomatlashtirish shabloni</span><span class="t-en">Automation Template</span><span class="t-ru">Шаблон автоматизации</span><span class="t-es">Plantilla de automatización</span><span class="t-de">Automatisierungsvorlage</span><span class="t-fr">Modèle d'automatisation</span><span class="t-tr">Otomasyon Şablonu</span><span class="t-ar">قالب الأتمتة</span><span class="t-zh">自动化模板</span><span class="t-ja">自動化テンプレート</span>
+                    </span>
+                    <h2>
+                        <span class="t-uz">Windows Tezkor Tuzatish (.BAT) Skript Namunasi</span>
+                        <span class="t-en">Windows Quick Repair (.BAT) Script Template</span>
+                        <span class="t-ru">Шаблон скрипта быстрого исправления (.BAT)</span>
+                        <span class="t-es">Plantilla de script de reparación rápida (.BAT)</span>
+                        <span class="t-de">Windows Schnellreparatur (.BAT) Skriptvorlage</span>
+                        <span class="t-fr">Modèle de script de réparation rapide (.BAT)</span>
+                        <span class="t-tr">Windows Hızlı Onarım (.BAT) Betik Şablonu</span>
+                        <span class="t-ar">نموذج سكربت الإصلاح السريع لنظام Windows (.BAT)</span>
+                        <span class="t-zh">Windows 快速修复 (.BAT) 脚本模板</span>
+                        <span class="t-ja">Windows クイック修復 (.BAT) スクリプト</span>
+                    </h2>
+                    <p>
+                        <span class="t-uz">Quyidagi kodni <strong>FIXbyte_Repair.bat</strong> nomi bilan saqlab, Administrator huquqi bilan ishga tushiring.</span>
+                        <span class="t-en">Save the code below as <strong>FIXbyte_Repair.bat</strong> and run it as Administrator.</span>
+                        <span class="t-ru">Сохраните код как <strong>FIXbyte_Repair.bat</strong> и запустите от имени администратора.</span>
+                        <span class="t-es">Guarda el código como <strong>FIXbyte_Repair.bat</strong> y ejecútalo como administrador.</span>
+                        <span class="t-de">Code als <strong>FIXbyte_Repair.bat</strong> speichern und als Administrator ausführen.</span>
+                        <span class="t-fr">Enregistrez sous <strong>FIXbyte_Repair.bat</strong> et exécutez en tant qu'administrateur.</span>
+                        <span class="t-tr">Kodu <strong>FIXbyte_Repair.bat</strong> olarak kaydedin ve Yönetici olarak çalıştırın.</span>
+                        <span class="t-ar">احفظ الكود باسم <strong>FIXbyte_Repair.bat</strong> وشغّله كمسؤول.</span>
+                        <span class="t-zh">将下方代码保存为 <strong>FIXbyte_Repair.bat</strong> 并以管理员身份运行。</span>
+                        <span class="t-ja">以下のコードを <strong>FIXbyte_Repair.bat</strong> として保存し、管理者として実行してください。</span>
+                    </p>
+                </div>
+
+                <div class="script-box">
+                    <div class="script-options">
+                        <div class="wiz-check">
+                            <span>
+                                <span class="t-uz">🌐 Internet va DNS keshni to'liq yangilash</span><span class="t-en">🌐 Flush DNS and reset network stack</span><span class="t-ru">🌐 Очистка DNS и сброс сети</span><span class="t-es">🌐 Limpiar DNS y restablecer red</span><span class="t-de">🌐 DNS leeren & Netzwerk zurücksetzen</span><span class="t-fr">🌐 Vider DNS et réinitialiser le réseau</span><span class="t-tr">🌐 DNS temizleme ve ağ sıfırlama</span><span class="t-ar">🌐 مسح DNS وإعادة ضبط الشبكة</span><span class="t-zh">🌐 刷新 DNS 并重置网络栈</span><span class="t-ja">🌐 DNSクリアとネットワーク初期化</span>
+                            </span>
+                        </div>
+                        <div class="wiz-check">
+                            <span>
+                                <span class="t-uz">🧹 Vaqtinchalik kesh (%TEMP%) fayllarini tozalash</span><span class="t-en">🧹 Clean temporary (%TEMP%) files</span><span class="t-ru">🧹 Очистка временных файлов (%TEMP%)</span><span class="t-es">🧹 Limpiar archivos temporales (%TEMP%)</span><span class="t-de">🧹 Temporäre Dateien (%TEMP%) löschen</span><span class="t-fr">🧹 Nettoyer les fichiers temporaires (%TEMP%)</span><span class="t-tr">🧹 Geçici (%TEMP%) dosyalarını temizleme</span><span class="t-ar">🧹 تنظيف الملفات المؤقتة (%TEMP%)</span><span class="t-zh">🧹 清理临时缓存 (%TEMP%) 文件</span><span class="t-ja">🧹 一時ファイル（%TEMP%）の削除</span>
+                            </span>
+                        </div>
+                        <div class="wiz-check">
+                            <span>
+                                <span class="t-uz">🛡️ Buzilgan Windows tizim fayllarini tiklash (SFC)</span><span class="t-en">🛡️ Repair Windows system files (SFC)</span><span class="t-ru">🛡️ Восстановление системных файлов (SFC)</span><span class="t-es">🛡️ Reparar archivos del sistema (SFC)</span><span class="t-de">🛡️ Windows-Systemdateien reparieren (SFC)</span><span class="t-fr">🛡️ Réparer les fichiers système (SFC)</span><span class="t-tr">🛡️ Bozuk Windows sistem dosyalarını onarma (SFC)</span><span class="t-ar">🛡️ إصلاح ملفات نظام ويندوز (SFC)</span><span class="t-zh">🛡️ 修复受损 Windows 系统文件 (SFC)</span><span class="t-ja">🛡️ Windowsシステムファイルの修復 (SFC)</span>
+                            </span>
+                        </div>
+                        <div class="wiz-check">
+                            <span>
+                                <span class="t-uz">⚙️ Windows tizim obrazini sog'lomlashtirish (DISM)</span><span class="t-en">⚙️ Restore Windows image health (DISM)</span><span class="t-ru">⚙️ Восстановление образа Windows (DISM)</span><span class="t-es">⚙️ Restaurar imagen de Windows (DISM)</span><span class="t-de">⚙️ Windows-Abbild reparieren (DISM)</span><span class="t-fr">⚙️ Réparer l'image Windows (DISM)</span><span class="t-tr">⚙️ Windows imajını onarma (DISM)</span><span class="t-ar">⚙️ إصلاح صورة نظام ويندوز (DISM)</span><span class="t-zh">⚙️ 修复 Windows 系统镜像 (DISM)</span><span class="t-ja">⚙️ Windowsイメージの修復 (DISM)</span>
+                            </span>
+                        </div>
+                        <div class="wiz-check">
+                            <span>
+                                <span class="t-uz">🚀 Ultimate Performance quvvat rejimini qo'shish</span><span class="t-en">🚀 Unlock Ultimate Performance power plan</span><span class="t-ru">🚀 Активация режима Ultimate Performance</span><span class="t-es">🚀 Activar plan de energía Máximo rendimiento</span><span class="t-de">🚀 Höchstleistung-Energieplan aktivieren</span><span class="t-fr">🚀 Activer le mode Performances maximales</span><span class="t-tr">🚀 Nihai Performans güç planını açma</span><span class="t-ar">🚀 تفعيل خطة الأداء القصوى</span><span class="t-zh">🚀 启用卓越性能电源计划</span><span class="t-ja">🚀 究極のパフォーマンス電源プラン有効化</span>
+                            </span>
+                        </div>
+                        <div class="wiz-check">
+                            <span>
+                                <span class="t-uz">📦 Barcha dasturlarni yangilash (Winget)</span><span class="t-en">📦 Upgrade all installed apps (Winget)</span><span class="t-ru">📦 Обновление всех программ (Winget)</span><span class="t-es">📦 Actualizar todas las apps (Winget)</span><span class="t-de">📦 Alle installierten Apps aktualisieren (Winget)</span><span class="t-fr">📦 Mettre à jour toutes les applis (Winget)</span><span class="t-tr">📦 Tüm yüklü uygulamaları güncelleme (Winget)</span><span class="t-ar">📦 تحديث جميع البرامج المثبتة (Winget)</span><span class="t-zh">📦 更新所有已安装应用 (Winget)</span><span class="t-ja">📦 インストール済みアプリの一括更新 (Winget)</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="script-preview">
+                        <div class="script-preview-top">
+                            <span>📄 FIXbyte_Repair.bat</span>
+                        </div>
+                        <pre><code>@echo off
+title FIXbyte Pro v4.0 - Windows Auto Repair
+color 0A
+echo ===================================================
+echo   FIXbyte Pro - System optimization started
+echo ===================================================
+ipconfig /flushdns
+netsh winsock reset
+netsh int ip reset
+del /q /f /s %TEMP%\*
+sfc /scannow
+DISM /Online /Cleanup-Image /RestoreHealth
+powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61
+winget upgrade --all --accept-source-agreements --accept-package-agreements
+echo ===================================================
+echo   All tasks completed!
+echo ===================================================
+pause</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. 25 TA WINDOWS ERROR VA BSOD KODLARI -->
+            <section class="kodlar-bolimi" id="xatolik-kodlari">
+                <div class="bolim-sarlavha">
+                    <span class="bolim-tag">
+                        <span class="t-uz">Xatolik kodlari lug'ati</span><span class="t-en">Error Code Dictionary</span><span class="t-ru">Словарь кодов ошибок</span><span class="t-es">Diccionario de códigos</span><span class="t-de">Fehlercode-Lexikon</span><span class="t-fr">Dictionnaire d'erreurs</span><span class="t-tr">Hata Kodları Sözlüğü</span><span class="t-ar">قاموس رموز الأخطاء</span><span class="t-zh">错误代码词典</span><span class="t-ja">エラーコード辞典</span>
+                    </span>
+                    <h2>
+                        <span class="t-uz">25 ta eng ko'p uchraydigan Error & BSOD kodlari</span>
+                        <span class="t-en">25 Most Common Error & BSOD Codes</span>
+                        <span class="t-ru">25 самых частых кодов ошибок и BSOD</span>
+                        <span class="t-es">Los 25 códigos de error y BSOD más comunes</span>
+                        <span class="t-de">Die 25 häufigsten Fehler- & BSOD-Codes</span>
+                        <span class="t-fr">Les 25 codes d'erreur et BSOD les plus fréquents</span>
+                        <span class="t-tr">En Sık Görülen 25 Hata ve BSOD Kodu</span>
+                        <span class="t-ar">أكثر 25 رمز خطأ و BSOD شيوعًا</span>
+                        <span class="t-zh">25 个最常见的错误与 BSOD 代码</span>
+                        <span class="t-ja">よくある25のエラー＆BSODコード</span>
+                    </h2>
+                    <p>
+                        <span class="t-uz">Ekranda chiqqan xatolik kodining sababi va tezkor yechimi.</span>
+                        <span class="t-en">Causes and quick fixes for common screen and system error codes.</span>
+                        <span class="t-ru">Причины и быстрые способы устранения кодов ошибок.</span>
+                        <span class="t-es">Causas y soluciones rápidas para códigos de error frecuentes.</span>
+                        <span class="t-de">Ursachen und schnelle Lösungen für häufige Fehlercodes.</span>
+                        <span class="t-fr">Causes et solutions rapides pour les codes d'erreur fréquents.</span>
+                        <span class="t-tr">Ekranda görünen hata kodlarının nedeni ve hızlı çözümü.</span>
+                        <span class="t-ar">أسباب رموز الأخطاء الشائعة وحلولها السريعة.</span>
+                        <span class="t-zh">常见系统与屏幕错误代码的成因及快速排查建议。</span>
+                        <span class="t-ja">画面に表示される主なエラーコードの原因と対処法。</span>
+                    </p>
+                </div>
+
+                <div class="kodlar-grid">
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">BSOD</span></div><code>CRITICAL_PROCESS_DIED</code><p>sfc /scannow • DISM</p></div>
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">BSOD</span></div><code>MEMORY_MANAGEMENT</code><p>mdsched.exe • RAM</p></div>
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">BSOD</span></div><code>INACCESSIBLE_BOOT_DEVICE</code><p>BIOS SATA / AHCI</p></div>
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">BSOD</span></div><code>VIDEO_TDR_FAILURE</code><p>GPU Driver • Win+Ctrl+Shift+B</p></div>
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">BSOD</span></div><code>IRQL_NOT_LESS_OR_EQUAL</code><p>Driver Conflict • Update</p></div>
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">BSOD</span></div><code>SYSTEM_SERVICE_EXCEPTION</code><p>Windows Update • GPU Driver</p></div>
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">BSOD</span></div><code>WHEA_UNCORRECTABLE_ERROR</code><p>Hardware / Temp / Overclock</p></div>
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">BSOD</span></div><code>DPC_WATCHDOG_VIOLATION</code><p>SSD Firmware / Storage Driver</p></div>
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">BSOD</span></div><code>KERNEL_DATA_INPAGE_ERROR</code><p>chkdsk C: /f /r</p></div>
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">BSOD</span></div><code>BAD_POOL_HEADER</code><p>Memory Pool / RAM Check</p></div>
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">Windows</span></div><code>0x80070005</code><p>Run as Administrator</p></div>
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">Update</span></div><code>0x80070002</code><p>SoftwareDistribution Cache</p></div>
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">Update</span></div><code>0x800f081f</code><p>DISM /RestoreHealth</p></div>
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">Update</span></div><code>0x80240034</code><p>Network & Retry Update</p></div>
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">App</span></div><code>0xc000007b</code><p>Visual C++ x86 & x64</p></div>
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">App</span></div><code>0xc0000142</code><p>Antivirus Quarantine / Reinstall</p></div>
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">Service</span></div><code>0x80070422</code><p>services.msc • Auto Start</p></div>
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">Network</span></div><code>0x80072ee7</code><p>DNS 1.1.1.1 / 8.8.8.8</p></div>
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">Browser</span></div><code>DNS_PROBE_FINISHED_NXDOMAIN</code><p>ipconfig /flushdns</p></div>
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">Browser</span></div><code>ERR_CONNECTION_TIMED_OUT</code><p>Check VPN / Proxy / Router</p></div>
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">Browser</span></div><code>ERR_SSL_PROTOCOL_ERROR</code><p>Date & Time Sync</p></div>
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">System</span></div><code>0x80004005</code><p>Archive / SMB / Permissions</p></div>
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">USB/Disk</span></div><code>0x80070570</code><p>chkdsk • Drive Health</p></div>
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">GPU</span></div><code>0x00000116</code><p>GPU Temp & Driver Reset</p></div>
+                    <div class="kod-card"><div class="kod-top"><span class="kod-badge">BSOD</span></div><code>PAGE_FAULT_IN_NONPAGED_AREA</code><p>RAM & Disk Diagnostics</p></div>
+                </div>
+            </section>
+
+            <!-- 7. 25 TA CMD/POWERSHELL BUYRUQLARI VA 15 TA KLAVIATURA YORLIQLARI -->
+            <section class="buyruqlar-bolimi" id="buyruqlar">
+                <div class="bolim-sarlavha">
+                    <span class="bolim-tag">
+                        <span class="t-uz">Texnik arsenal</span><span class="t-en">Tech Arsenal</span><span class="t-ru">Технический арсенал</span><span class="t-es">Arsenal técnico</span><span class="t-de">Technisches Arsenal</span><span class="t-fr">Arsenal technique</span><span class="t-tr">Teknik Cephanelik</span><span class="t-ar">الترسانة التقنية</span><span class="t-zh">技术工具库</span><span class="t-ja">テクニカルツール</span>
+                    </span>
+                    <h2>
+                        <span class="t-uz">25 ta CMD/PowerShell buyrug'i va 15 ta tezkor tugma</span>
+                        <span class="t-en">25 CMD/PowerShell Commands & 15 Shortcuts</span>
+                        <span class="t-ru">25 команд CMD/PowerShell и 15 горячих клавиш</span>
+                        <span class="t-es">25 comandos CMD/PowerShell y 15 atajos</span>
+                        <span class="t-de">25 CMD/PowerShell-Befehle & 15 Tastenkürzel</span>
+                        <span class="t-fr">25 commandes CMD/PowerShell et 15 raccourcis</span>
+                        <span class="t-tr">25 CMD/PowerShell Komutu ve 15 Kısayol</span>
+                        <span class="t-ar">25 أمر CMD/PowerShell و 15 اختصارًا</span>
+                        <span class="t-zh">25 条 CMD/PowerShell 命令和 15 个快捷键</span>
+                        <span class="t-ja">25個のCMD/PowerShellコマンドと15個のショートカット</span>
+                    </h2>
+                    <p>
+                        <span class="t-uz">Terminal va Windows tezkor boshqaruvi uchun eng zarur buyruqlar.</span>
+                        <span class="t-en">Essential terminal commands and keyboard shortcuts for Windows.</span>
+                        <span class="t-ru">Основные команды терминала и сочетания клавиш для Windows.</span>
+                        <span class="t-es">Comandos esenciales de consola y atajos para Windows.</span>
+                        <span class="t-de">Wichtige Terminal-Befehle und Tastenkürzel für Windows.</span>
+                        <span class="t-fr">Commandes essentielles et raccourcis clavier pour Windows.</span>
+                        <span class="t-tr">Windows terminal komutları ve hızlı klavye kısayolları.</span>
+                        <span class="t-ar">أهم أوامر الطرفية واختصارات لوحة المفاتيح لنظام ويندوز.</span>
+                        <span class="t-zh">Windows 常用终端命令与高效键盘快捷键。</span>
+                        <span class="t-ja">Windowsの診断・操作に役立つコマンドとショートカット。</span>
+                    </p>
+                </div>
+
+                <div class="buyruqlar-grid">
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">DNS</span></div><code>ipconfig /flushdns</code><p>Flush DNS resolver cache</p></div>
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">IP</span></div><code>ipconfig /release</code><p>Release current IP lease</p></div>
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">IP</span></div><code>ipconfig /renew</code><p>Renew DHCP IP address</p></div>
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">Winsock</span></div><code>netsh winsock reset</code><p>Reset Winsock catalog</p></div>
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">TCP/IP</span></div><code>netsh int ip reset</code><p>Reset TCP/IP stack</p></div>
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">Ping</span></div><code>ping 1.1.1.1 -t</code><p>Continuous latency test</p></div>
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">SFC</span></div><code>sfc /scannow</code><p>Scan & repair system files</p></div>
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">DISM</span></div><code>DISM /Online /Cleanup-Image /RestoreHealth</code><p>Repair Windows image</p></div>
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">Disk</span></div><code>chkdsk C: /f /r</code><p>Check & repair disk errors</p></div>
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">Clean</span></div><code>cleanmgr</code><p>Open Disk Cleanup</p></div>
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">Temp</span></div><code>%temp%</code><p>Open user temp folder</p></div>
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">Cache</span></div><code>prefetch</code><p>Open Prefetch folder</p></div>
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">Battery</span></div><code>powercfg /batteryreport</code><p>Generate battery report</p></div>
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">Power</span></div><code>powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61</code><p>Ultimate Performance plan</p></div>
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">Tasks</span></div><code>tasklist</code><p>List running processes</p></div>
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">Explorer</span></div><code>taskkill /f /im explorer.exe && start explorer.exe</code><p>Restart Windows Explorer</p></div>
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">Info</span></div><code>systeminfo</code><p>Display system configuration</p></div>
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">DirectX</span></div><code>dxdiag</code><p>DirectX diagnostic tool</p></div>
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">RAM</span></div><code>mdsched.exe</code><p>Windows Memory Diagnostic</p></div>
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">Boot</span></div><code>msconfig</code><p>System Configuration</p></div>
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">Services</span></div><code>services.msc</code><p>Manage Windows services</p></div>
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">Drivers</span></div><code>devmgmt.msc</code><p>Open Device Manager</p></div>
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">Volumes</span></div><code>diskmgmt.msc</code><p>Open Disk Management</p></div>
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">Winget</span></div><code>winget upgrade --all</code><p>Update all apps</p></div>
+                    <div class="buyruq-karta"><div class="buyruq-top"><span class="buyruq-tur">Reboot</span></div><code>shutdown /r /t 0</code><p>Immediate restart</p></div>
+                </div>
+
+                <div class="bolim-sarlavha" style="margin-top: 56px;">
+                    <span class="bolim-tag">
+                        <span class="t-uz">Tezkor boshqaruv</span><span class="t-en">Quick Controls</span><span class="t-ru">Быстрые клавиши</span><span class="t-es">Atajos rápidos</span><span class="t-de">Schnellzugriff</span><span class="t-fr">Raccourcis rapides</span><span class="t-tr">Hızlı Erişim</span><span class="t-ar">اختصارات سريعة</span><span class="t-zh">快捷操作</span><span class="t-ja">ショートカット</span>
+                    </span>
+                    <h2>
+                        <span class="t-uz">15 ta eng foydali Windows klaviatura yorliqlari</span>
+                        <span class="t-en">15 Essential Windows Keyboard Shortcuts</span>
+                        <span class="t-ru">15 полезных сочетаний клавиш Windows</span>
+                        <span class="t-es">15 atajos de teclado útiles en Windows</span>
+                        <span class="t-de">15 nützliche Windows-Tastenkürzel</span>
+                        <span class="t-fr">15 raccourcis clavier Windows essentiels</span>
+                        <span class="t-tr">15 Yararlı Windows Klavye Kısayolu</span>
+                        <span class="t-ar">15 اختصار لوحة مفاتيح مفيدًا في ويندوز</span>
+                        <span class="t-zh">15 个实用 Windows 键盘快捷键</span>
+                        <span class="t-ja">便利なWindowsキーボードショートカット15選</span>
+                    </h2>
+                </div>
+
+                <div class="shortcuts-grid">
+                    <div class="shortcut-card"><kbd>Ctrl + Shift + Esc</kbd><span>Task Manager</span></div>
+                    <div class="shortcut-card"><kbd>Win + Ctrl + Shift + B</kbd><span>GPU Driver Reset</span></div>
+                    <div class="shortcut-card"><kbd>Win + X</kbd><span>Quick Link Menu</span></div>
+                    <div class="shortcut-card"><kbd>Win + R</kbd><span>Run Dialog</span></div>
+                    <div class="shortcut-card"><kbd>Win + Shift + S</kbd><span>Screen Snip</span></div>
+                    <div class="shortcut-card"><kbd>Win + V</kbd><span>Clipboard History</span></div>
+                    <div class="shortcut-card"><kbd>Win + D</kbd><span>Show Desktop</span></div>
+                    <div class="shortcut-card"><kbd>Win + L</kbd><span>Lock PC</span></div>
+                    <div class="shortcut-card"><kbd>Win + E</kbd><span>File Explorer</span></div>
+                    <div class="shortcut-card"><kbd>Win + I</kbd><span>Settings</span></div>
+                    <div class="shortcut-card"><kbd>Alt + F4</kbd><span>Close Window</span></div>
+                    <div class="shortcut-card"><kbd>Ctrl + Shift + T</kbd><span>Reopen Closed Tab</span></div>
+                    <div class="shortcut-card"><kbd>Ctrl + Shift + N</kbd><span>Private / Incognito</span></div>
+                    <div class="shortcut-card"><kbd>Win + Tab</kbd><span>Task View</span></div>
+                    <div class="shortcut-card"><kbd>F2</kbd><span>Rename Item</span></div>
+                </div>
+            </section>
+
+            <!-- 8. 15 BANDLIK PROFILAKTIKA CHECKLIST -->
+            <section class="checklist-bolimi" id="checklist">
+                <div class="checklist-box">
+                    <div class="checklist-header">
+                        <div>
+                            <span class="bolim-tag">
+                                <span class="t-uz">Muntazam texnik xizmat</span><span class="t-en">Routine Maintenance</span><span class="t-ru">Регулярное обслуживание</span><span class="t-es">Mantenimiento regular</span><span class="t-de">Regelmäßige Wartung</span><span class="t-fr">Maintenance régulière</span><span class="t-tr">Düzenli Bakım</span><span class="t-ar">الصيانة الدورية</span><span class="t-zh">定期维护</span><span class="t-ja">定期メンテナンス</span>
+                            </span>
+                            <h3>
+                                <span class="t-uz">15 bandlik to'liq kompyuter profilaktikasi</span>
+                                <span class="t-en">15-Point Complete PC Maintenance Checklist</span>
+                                <span class="t-ru">Полный чек-лист профилактики ПК из 15 пунктов</span>
+                                <span class="t-es">Lista completa de mantenimiento de 15 puntos</span>
+                                <span class="t-de">15-Punkte PC-Wartungs-Checkliste</span>
+                                <span class="t-fr">Checklist complète de maintenance PC en 15 points</span>
+                                <span class="t-tr">15 Maddelik Tam Bilgisayar Bakım Listesi</span>
+                                <span class="t-ar">قائمة صيانة الكمبيوتر الكاملة من 15 نقطة</span>
+                                <span class="t-zh">15 项完整电脑维护检查清单</span>
+                                <span class="t-ja">15項目のPC完全メンテナンスリスト</span>
+                            </h3>
+                        </div>
+                    </div>
+                    <div class="checklist-items">
+                        <label class="check-item"><input type="checkbox"><span>
+                            <span class="t-uz">1. Recycle Bin va Downloads ni tozalash</span><span class="t-en">1. Clean Recycle Bin & Downloads</span><span class="t-ru">1. Очистить корзину и Загрузки</span><span class="t-es">1. Limpiar Papelera y Descargas</span><span class="t-de">1. Papierkorb & Downloads leeren</span><span class="t-fr">1. Vider Corbeille et Téléchargements</span><span class="t-tr">1. Geri Dönüşüm ve İndirilenleri temizle</span><span class="t-ar">1. تنظيف سلة المحذوفات والتنزيلات</span><span class="t-zh">1. 清理回收站和下载文件夹</span><span class="t-ja">1. ごみ箱とダウンロードを整理</span>
+                        </span></label>
+
+                        <label class="check-item"><input type="checkbox"><span>
+                            <span class="t-uz">2. %temp% kesh fayllarini o'chirish</span><span class="t-en">2. Delete %temp% cache files</span><span class="t-ru">2. Удалить кэш %temp%</span><span class="t-es">2. Borrar archivos temporales %temp%</span><span class="t-de">2. %temp%-Dateien löschen</span><span class="t-fr">2. Supprimer les fichiers %temp%</span><span class="t-tr">2. %temp% geçici dosyalarını sil</span><span class="t-ar">2. حذف ملفات %temp% المؤقتة</span><span class="t-zh">2. 清理 %temp% 临时文件</span><span class="t-ja">2. %temp% 一時ファイルを削除</span>
+                        </span></label>
+
+                        <label class="check-item"><input type="checkbox"><span>
+                            <span class="t-uz">3. Keraksiz Startup dasturlarni o'chirish</span><span class="t-en">3. Disable unneeded Startup apps</span><span class="t-ru">3. Отключить лишний автозапуск</span><span class="t-es">3. Desactivar inicio innecesario</span><span class="t-de">3. Unnötigen Autostart deaktivieren</span><span class="t-fr">3. Désactiver le démarrage inutile</span><span class="t-tr">3. Gereksiz başlangıç uygulamalarını kapat</span><span class="t-ar">3. تعطيل برامج بدء التشغيل غير اللازمة</span><span class="t-zh">3. 关闭多余开机自启项</span><span class="t-ja">3. 不要なスタートアップを無効化</span>
+                        </span></label>
+
+                        <label class="check-item"><input type="checkbox"><span>
+                            <span class="t-uz">4. C: diskda 15–20% bo'sh joy saqlash</span><span class="t-en">4. Keep 15–20% free space on C:</span><span class="t-ru">4. Оставить 15–20% свободно на C:</span><span class="t-es">4. Mantener 15–20% libre en C:</span><span class="t-de">4. 15–20% freien Speicher auf C: halten</span><span class="t-fr">4. Garder 15–20 % libre sur C:</span><span class="t-tr">4. C: diskinde %15–20 boş alan bırak</span><span class="t-ar">4. إبقاء 15–20% مساحة فارغة على C:</span><span class="t-zh">4. 保持 C 盘有 15–20% 可用空间</span><span class="t-ja">4. Cドライブに15〜20%の空きを確保</span>
+                        </span></label>
+
+                        <label class="check-item"><input type="checkbox"><span>
+                            <span class="t-uz">5. Windows Update yangilanishlarini o'rnatish</span><span class="t-en">5. Install Windows Update patches</span><span class="t-ru">5. Установить обновления Windows</span><span class="t-es">5. Instalar actualizaciones de Windows</span><span class="t-de">5. Windows-Updates installieren</span><span class="t-fr">5. Installer les mises à jour Windows</span><span class="t-tr">5. Windows güncellemelerini yükle</span><span class="t-ar">5. تثبيت تحديثات ويندوز</span><span class="t-zh">5. 安装 Windows 安全更新</span><span class="t-ja">5. Windows Updateを適用</span>
+                        </span></label>
+
+                        <label class="check-item"><input type="checkbox"><span>
+                            <span class="t-uz">6. Antivirus tezkor tekshiruv (Quick Scan)</span><span class="t-en">6. Run Quick Scan security check</span><span class="t-ru">6. Быстрая проверка антивирусом</span><span class="t-es">6. Ejecutar análisis rápido de seguridad</span><span class="t-de">6. Schnellen Sicherheitscheck starten</span><span class="t-fr">6. Lancer une analyse rapide</span><span class="t-tr">6. Hızlı güvenlik taraması yap</span><span class="t-ar">6. إجراء فحص أمني سريع</span><span class="t-zh">6. 执行安全快速扫描</span><span class="t-ja">6. クイックスキャンを実行</span>
+                        </span></label>
+
+                        <label class="check-item"><input type="checkbox"><span>
+                            <span class="t-uz">7. Brauzer tab va kengaytmalarini tozalash</span><span class="t-en">7. Clean browser tabs & extensions</span><span class="t-ru">7. Закрыть лишние вкладки и расширения</span><span class="t-es">7. Limpiar pestañas y extensiones</span><span class="t-de">7. Tabs & Erweiterungen aufräumen</span><span class="t-fr">7. Nettoyer onglets et extensions</span><span class="t-tr">7. Tarayıcı sekmelerini ve eklentileri temizle</span><span class="t-ar">7. تنظيف تبويبات وإضافات المتصفح</span><span class="t-zh">7. 清理浏览器标签页与扩展</span><span class="t-ja">7. ブラウザのタブと拡張機能を整理</span>
+                        </span></label>
+
+                        <label class="check-item"><input type="checkbox"><span>
+                            <span class="t-uz">8. Havo panjaralarini changdan tozalash</span><span class="t-en">8. Clear dust from cooling vents</span><span class="t-ru">8. Очистить вентиляцию от пыли</span><span class="t-es">8. Limpiar el polvo de ventilación</span><span class="t-de">8. Lüftungsschlitze entstauben</span><span class="t-fr">8. Dépoussiérer l'aération</span><span class="t-tr">8. Hava kanallarındaki tozu al</span><span class="t-ar">8. إزالة الغبار عن فتحات التبريد</span><span class="t-zh">8. 清除散热孔灰尘</span><span class="t-ja">8. 冷却ファンのホコリを除去</span>
+                        </span></label>
+
+                        <label class="check-item"><input type="checkbox"><span>
+                            <span class="t-uz">9. Kompyuterni haftada 1 marta Restart qilish</span><span class="t-en">9. Restart PC at least once a week</span><span class="t-ru">9. Перезагружать ПК раз в неделю</span><span class="t-es">9. Reiniciar el PC al menos una vez/semana</span><span class="t-de">9. PC mindestens 1x pro Woche neu starten</span><span class="t-fr">9. Redémarrer le PC au moins 1 fois/semaine</span><span class="t-tr">9. PC'yi haftada en az 1 kez yeniden başlat</span><span class="t-ar">9. إعادة تشغيل الجهاز مرة أسبوعيًا على الأقل</span><span class="t-zh">9. 每周至少完整重启一次</span><span class="t-ja">9. 週に1回以上PCを再起動</span>
+                        </span></label>
+
+                        <label class="check-item"><input type="checkbox"><span>
+                            <span class="t-uz">10. Muhim fayllarni zaxiralash (Backup)</span><span class="t-en">10. Back up important files</span><span class="t-ru">10. Сделать резервную копию важных файлов</span><span class="t-es">10. Hacer copia de archivos importantes</span><span class="t-de">10. Wichtige Dateien sichern</span><span class="t-fr">10. Sauvegarder les fichiers importants</span><span class="t-tr">10. Önemli dosyaları yedekle</span><span class="t-ar">10. نسخ الملفات المهمة احتياطيًا</span><span class="t-zh">10. 备份重要文件与数据</span><span class="t-ja">10. 重要データのバックアップ</span>
+                        </span></label>
+
+                        <label class="check-item"><input type="checkbox"><span>
+                            <span class="t-uz">11. GPU drayverini tekshirish</span><span class="t-en">11. Check graphics driver updates</span><span class="t-ru">11. Проверить драйвер видеокарты</span><span class="t-es">11. Revisar controlador gráfico</span><span class="t-de">11. Grafiktreiber prüfen</span><span class="t-fr">11. Vérifier le pilote graphique</span><span class="t-tr">11. Ekran kartı sürücüsünü kontrol et</span><span class="t-ar">11. التحقق من تعريف كرت الشاشة</span><span class="t-zh">11. 检查显卡驱动状态</span><span class="t-ja">11. グラフィックドライバを確認</span>
+                        </span></label>
+
+                        <label class="check-item"><input type="checkbox"><span>
+                            <span class="t-uz">12. Disk Cleanup bilan tizimni tozalash</span><span class="t-en">12. Run Disk Cleanup for old files</span><span class="t-ru">12. Запустить очистку диска</span><span class="t-es">12. Ejecutar Liberador de espacio</span><span class="t-de">12. Datenträgerbereinigung ausführen</span><span class="t-fr">12. Lancer le nettoyage de disque</span><span class="t-tr">12. Disk Temizleme ile eski dosyaları sil</span><span class="t-ar">12. تشغيل تنظيف القرص للملفات القديمة</span><span class="t-zh">12. 运行磁盘清理移除旧更新文件</span><span class="t-ja">12. ディスククリーンアップを実行</span>
+                        </span></label>
+
+                        <label class="check-item"><input type="checkbox"><span>
+                            <span class="t-uz">13. Shubhali sayt bildirishnomalarini bloklash</span><span class="t-en">13. Block untrusted site notifications</span><span class="t-ru">13. Заблокировать уведомления сайтов</span><span class="t-es">13. Bloquear notificaciones de webs</span><span class="t-de">13. Unbekannte Website-Meldungen blocken</span><span class="t-fr">13. Bloquer les notifications indésirables</span><span class="t-tr">13. Şüpheli site bildirimlerini engelle</span><span class="t-ar">13. حظر إشعارات المواقع غير الموثوقة</span><span class="t-zh">13. 屏蔽可疑网站通知推送</span><span class="t-ja">13. 不審なサイトの通知をブロック</span>
+                        </span></label>
+
+                        <label class="check-item"><input type="checkbox"><span>
+                            <span class="t-uz">14. Quvvat rejimini vazifaga moslash</span><span class="t-en">14. Match power mode to workload</span><span class="t-ru">14. Подобрать режим питания под задачи</span><span class="t-es">14. Ajustar modo de energía al uso</span><span class="t-de">14. Energiesparmodus an Aufgabe anpassen</span><span class="t-fr">14. Adapter le mode d'alimentation</span><span class="t-tr">14. Güç modunu kullanıma göre ayarla</span><span class="t-ar">14. ضبط وضع الطاقة حسب الاستخدام</span><span class="t-zh">14. 根据使用场景调整电源模式</span><span class="t-ja">14. 用途に合わせて電源モードを調整</span>
+                        </span></label>
+
+                        <label class="check-item"><input type="checkbox"><span>
+                            <span class="t-uz">15. Klaviatura va ekranni artish</span><span class="t-en">15. Wipe keyboard and display</span><span class="t-ru">15. Протереть клавиатуру и экран</span><span class="t-es">15. Limpiar teclado y pantalla</span><span class="t-de">15. Tastatur & Display reinigen</span><span class="t-fr">15. Nettoyer clavier et écran</span><span class="t-tr">15. Klavye ve ekranı temizle</span><span class="t-ar">15. مسح لوحة المفاتيح والشاشة</span><span class="t-zh">15. 擦拭键盘与屏幕</span><span class="t-ja">15. キーボードと画面を拭く</span>
+                        </span></label>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer" id="aloqa">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">
+                        <span class="logo-dot"></span>FIX<span>byte</span>
+                    </a>
+                    <p class="footer-desc">
+                        <span class="t-uz">110+ amaliy yechim, .BAT skript namunasi, BSOD lug'ati, CMD buyruqlari va 10 tilli interfeys. Pro Edition 2026.</span>
+                        <span class="t-en">110+ practical fixes, .BAT script template, BSOD dictionary, CMD commands & 10-language UI. Pro Edition 2026.</span>
+                        <span class="t-ru">110+ решений, шаблон .BAT, словарь BSOD, команды CMD и интерфейс на 10 языках. Pro Edition 2026.</span>
+                        <span class="t-es">110+ soluciones, plantilla .BAT, diccionario BSOD, comandos CMD e interfaz en 10 idiomas. Pro Edition 2026.</span>
+                        <span class="t-de">110+ Lösungen, .BAT-Vorlage, BSOD-Lexikon, CMD-Befehle & 10 Sprachen. Pro Edition 2026.</span>
+                        <span class="t-fr">110+ solutions, modèle .BAT, dictionnaire BSOD, commandes CMD et 10 langues. Pro Edition 2026.</span>
+                        <span class="t-tr">110+ çözüm, .BAT betik şablonu, BSOD sözlüğü, CMD komutları ve 10 dil. Pro Edition 2026.</span>
+                        <span class="t-ar">أكثر من 110 حلول، نموذج BAT، قاموس BSOD، أوامر CMD وواجهة بـ 10 لغات. Pro Edition 2026.</span>
+                        <span class="t-zh">110+ 解决方案、.BAT 脚本模板、BSOD 词典、CMD 命令及 10 语言界面。Pro Edition 2026。</span>
+                        <span class="t-ja">110以上の解決策、.BATテンプレート、BSOD辞典、CMDコマンド、10言語対応。Pro Edition 2026。</span>
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>
+                        <span class="t-uz">Bo'limlar</span><span class="t-en">Sections</span><span class="t-ru">Разделы</span><span class="t-es">Secciones</span><span class="t-de">Bereiche</span><span class="t-fr">Sections</span><span class="t-tr">Bölümler</span><span class="t-ar">الأقسام</span><span class="t-zh">栏目</span><span class="t-ja">セクション</span>
+                    </h4>
+                    <a href="#live-scanner"><span class="t-uz">Tahlil</span><span class="t-en">Metrics</span><span class="t-ru">Анализ</span><span class="t-es">Análisis</span><span class="t-de">Analyse</span><span class="t-fr">Analyse</span><span class="t-tr">Analiz</span><span class="t-ar">التحليل</span><span class="t-zh">分析</span><span class="t-ja">分析</span></a>
+                    <a href="#wizard"><span class="t-uz">Diagnostika</span><span class="t-en">Diagnostics</span><span class="t-ru">Диагностика</span><span class="t-es">Diagnóstico</span><span class="t-de">Diagnose</span><span class="t-fr">Diagnostic</span><span class="t-tr">Tanılama</span><span class="t-ar">التشخيص</span><span class="t-zh">诊断</span><span class="t-ja">診断</span></a>
+                    <a href="#baza"><span class="t-uz">Baza</span><span class="t-en">Database</span><span class="t-ru">База</span><span class="t-es">Base</span><span class="t-de">Datenbank</span><span class="t-fr">Base</span><span class="t-tr">Veritabanı</span><span class="t-ar">القاعدة</span><span class="t-zh">方案库</span><span class="t-ja">解決策</span></a>
+                    <a href="#script-gen"><span class="t-uz">.BAT Skript</span><span class="t-en">.BAT Script</span><span class="t-ru">.BAT Скрипт</span><span class="t-es">Script .BAT</span><span class="t-de">.BAT-Skript</span><span class="t-fr">Script .BAT</span><span class="t-tr">.BAT Betiği</span><span class="t-ar">سكربت BAT</span><span class="t-zh">.BAT 脚本</span><span class="t-ja">.BAT スクリプト</span></a>
+                </div>
+                <div class="footer-col">
+                    <h4>
+                        <span class="t-uz">Vositalar</span><span class="t-en">Tools</span><span class="t-ru">Инструменты</span><span class="t-es">Herramientas</span><span class="t-de">Werkzeuge</span><span class="t-fr">Outils</span><span class="t-tr">Araçlar</span><span class="t-ar">الأدوات</span><span class="t-zh">工具</span><span class="t-ja">ツール</span>
+                    </h4>
+                    <a href="#xatolik-kodlari"><span class="t-uz">Error Kodlar</span><span class="t-en">Error Codes</span><span class="t-ru">Коды ошибок</span><span class="t-es">Códigos Error</span><span class="t-de">Fehlercodes</span><span class="t-fr">Codes Erreur</span><span class="t-tr">Hata Kodları</span><span class="t-ar">رموز الخطأ</span><span class="t-zh">错误代码</span><span class="t-ja">エラーコード</span></a>
+                    <a href="#buyruqlar"><span class="t-uz">CMD & Shortcuts</span><span class="t-en">CMD & Shortcuts</span><span class="t-ru">CMD и клавиши</span><span class="t-es">CMD y atajos</span><span class="t-de">CMD & Kürzel</span><span class="t-fr">CMD & Raccourcis</span><span class="t-tr">CMD ve Kısayollar</span><span class="t-ar">CMD والاختصارات</span><span class="t-zh">CMD 与快捷键</span><span class="t-ja">CMD＆ショートカット</span></a>
+                    <a href="#checklist"><span class="t-uz">Profilaktika</span><span class="t-en">Checklist</span><span class="t-ru">Чек-лист</span><span class="t-es">Lista</span><span class="t-de">Checkliste</span><span class="t-fr">Checklist</span><span class="t-tr">Kontrol</span><span class="t-ar">الصيانة</span><span class="t-zh">维护清单</span><span class="t-ja">点検リスト</span></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p><strong>FIX<span>byte</span> Pro v4.0</strong> © 2026</p>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>
